@@ -9,6 +9,9 @@ export interface CalcProblem {
   correctTotal: number;
   options: number[];
   explanation: string;
+  kidHint?: string;
+  mishnaQuote?: string;
+  mishnaId?: string;
 }
 
 export interface QuizQuestion {
@@ -17,6 +20,10 @@ export interface QuizQuestion {
   options: string[];
   correctOption: number;
   explanation?: string;
+  kidHint?: string;
+  mishnaQuote?: string;
+  mishnaSource?: string;
+  mishnaId?: string;
 }
 
 export interface PackingItem {
@@ -29,6 +36,9 @@ export interface PackingItem {
   options: string[];
   correctOption: number;
   explanation: string;
+  kidHint?: string;
+  mishnaQuote?: string;
+  mishnaId?: string;
 }
 
 export interface AnimalCandidateData {
@@ -41,6 +51,9 @@ export interface AnimalCandidateData {
   blemishedPart?: 'ears' | 'eyes' | 'legs';
   blemishTitle?: string;
   blemishDesc?: string;
+  kidHint?: string;
+  mishnaQuote?: string;
+  mishnaId?: string;
 }
 
 // ==================== CHAPTER 1 ====================
@@ -71,6 +84,9 @@ export function getChapter1Questions(lang: SupportedLanguage) {
         : isFr
         ? 'Valeur 40 pièces. Selon la Halakha, le rachat ajoute un cinquième (+25%) = 40 + 10 = 50 pièces.'
         : 'ערך הפירות 40 מטבעות. לפי ההלכה, הפודה מעשר שני מוסיף חומש (+25% מתחילה) = 40 + 10 = 50 מטבעות!',
+      kidHint: '🌱 רמז קל: מוסיפים 10 מטבעות של תוספת חומש ל-40 מטבעות הבסיס = 50 מטבעות!',
+      mishnaQuote: 'משנה מעשר שני ד\', ג\': "הפודה מעשר שני שלו — מוסיף עליו חומש"',
+      mishnaId: 'mishna_maaser_sheni_4_3',
     },
     {
       id: 2,
@@ -91,6 +107,9 @@ export function getChapter1Questions(lang: SupportedLanguage) {
         : isFr
         ? 'Valeur 80 pièces. Le cinquième supplémentaire est de 20 pièces, total = 100 pièces.'
         : 'ערך הפירות 80 מטבעות. תוספת חומש היא 20 מטבעות, ולכן סך הפדיון במטבעות כסף הוא 100 מטבעות!',
+      kidHint: '🌱 רמז קל: 80 ועוד 20 שווה 100 מטבעות כסף בדיוק!',
+      mishnaQuote: 'משנה מעשר שני ד\', ג\': "ואם פדה של אחרים — אינו מוסיף חומש"',
+      mishnaId: 'mishna_maaser_sheni_4_3',
     },
     {
       id: 3,
@@ -111,6 +130,9 @@ export function getChapter1Questions(lang: SupportedLanguage) {
         : isFr
         ? 'Valeur 20 pièces. Le cinquième supplémentaire est de 5 pièces, total = 25 pièces.'
         : 'ערך השמן 20 מטבעות. תוספת חומש היא 5 מטבעות, סך הכל 25 מטבעות כסף!',
+      kidHint: '🌱 רמז קל: רבע מ-20 הוא 5, לכן 20 + 5 = 25!',
+      mishnaQuote: 'משנה מעשר שני ד\', ד\': "הפודה מעשר שני מעלה את הכסף לירושלים"',
+      mishnaId: 'mishna_maaser_sheni_4_3',
     },
   ];
 
@@ -151,6 +173,10 @@ export function getChapter1Questions(lang: SupportedLanguage) {
         : isFr
         ? 'Olat Re\'iyah est offerte entièrement sur l\'Autel et n\'est pas consommée.'
         : 'עולת ראייה מוקרבת כליל לה\' על גבי המזבח ואינה נאכלת לבעלים.',
+      kidHint: '🌱 רמז: "עולה" עולה כולה למעלה אל האש לשמיים, מבלי לאכול ממנה!',
+      mishnaQuote: 'משנה חגיגה א\', א\': "הכל חייבין בראייה חוץ מחרש שוטה וקטן"',
+      mishnaSource: 'משנה חגיגה פ"א מ"א',
+      mishnaId: 'mishna_chagigah_1_1',
     },
     {
       id: 2,
@@ -188,6 +214,10 @@ export function getChapter1Questions(lang: SupportedLanguage) {
         : isFr
         ? 'C\'est une mitzvah d\'acheter des animaux pour la joie de la fête avec l\'argent de la Seconde Dîme!'
         : 'מותר ואף מצווה לקנות בהמות לשלמי שמחה מכספי מעשר שני שנפדו!',
+      kidHint: '🌱 רמז: המטבעות שפדינו בבית נועדו במיוחד לשמחת האכילה בירושלים!',
+      mishnaQuote: 'משנה מעשר שני ב\', א\': "מעשר שני אין מוכרין אותו... אלא לוקחין בו שאר כל מאכל"',
+      mishnaSource: 'משנה מעשר שני פ"ב מ"א',
+      mishnaId: 'mishna_maaser_sheni_4_3',
     },
   ];
 
@@ -226,6 +256,7 @@ export function getChapter1Questions(lang: SupportedLanguage) {
         : isFr
         ? 'La Torah nous ordonne de préserver notre vie: prendre soin de sa santé fait partie du service divin!'
         : 'התורה ציוותה אותנו "ונשמרתם מאוד לנפשותיכם" - שמירת בריאות הגוף בעלייה לרגל היא חלק מעבודת השם!',
+      kidHint: '🌱 רמז: מים קרים שומרים על הכוח והבריאות לכל אורך הדרך להר הבית!',
     },
     {
       id: 'garments',
@@ -261,6 +292,7 @@ export function getChapter1Questions(lang: SupportedLanguage) {
         : isFr
         ? 'Il est dit "Et ils laveront leurs vêtements": une tenue pure rend hommage au Temple.'
         : 'נאמר "וכבסו שמלותם" - הופעה נקייה ומכובדת בבגדי חג לבנים היא מצווה לכבוד המקדש והשכינה.',
+      kidHint: '🌱 רמז: בגדים לבנים ויפים מראים שאנחנו באים לחג שמח ומכובד בבית המקדש!',
     },
     {
       id: 'sandals',
@@ -296,6 +328,9 @@ export function getChapter1Questions(lang: SupportedLanguage) {
         : isFr
         ? 'Il est dit "Ote tes souliers": on entre sur le Mont du Temple pieds nus ou sans cuir.'
         : 'נאמר "של נעליך מעל רגליך" - להר הבית נכנסים יחפים או במנעל שאינו של עור משום כבוד המקדש!',
+      kidHint: '🌱 רמז: בדרך הולכים בנעליים, אבל בכניסה להר הבית חולצים נעלי עור!',
+      mishnaQuote: 'משנה ברכות ט\', ה\': "לא יכנס להר הבית במקלו ובמנעלו ובאפונדתו ובאבק שעל רגליו"',
+      mishnaId: 'mishna_berakhot_9_5',
     },
     {
       id: 'purse',
@@ -331,6 +366,9 @@ export function getChapter1Questions(lang: SupportedLanguage) {
         : isFr
         ? 'La Seconde Dîme est destinée à être consommée dans la joie et la pureté à Jérusalem.'
         : 'מעשר שני נועד להיאכל בשמחה ובטהרה בירושלים כדי להרבות שמחה ולימוד תורה בעיר הקודש!',
+      kidHint: '🌱 רמז: קונים במטבעות ארוחות טעימות וחגיגיות בתוך ירושלים!',
+      mishnaQuote: 'משנה מעשר שני ב\', א\': "מעשר שני... לוקחין בו שאר כל מאכל"',
+      mishnaId: 'mishna_maaser_sheni_4_3',
     },
   ];
 
@@ -394,6 +432,10 @@ export function getChapter2Questions(lang: SupportedLanguage) {
           'חייב להפריש תרומה גדולה בלבד',
         ],
     correctOption: 1,
+    kidHint: '🌱 רמז: ספק דמאי — מפרישים מעשר שני ותרומת מעשר כדי להיות בטוחים ב-100%!',
+    mishnaQuote: 'משנה דמאי א\', א\': "הקלין שבדמאי... והלוקח ממי שאינו נאמן על המעשרות מפריש דמאי"',
+    mishnaSource: 'משנה דמאי פ"א מ"א',
+    mishnaId: 'mishna_demai_1_1',
   };
 
   const overlookQuestion: QuizQuestion = {
@@ -445,6 +487,10 @@ export function getChapter2Questions(lang: SupportedLanguage) {
           'רק מי שעלה לרגל בשנה שעברה',
         ],
     correctOption: 0,
+    kidHint: '🌱 רמז: התורה ציוותה "שלוש רגלים" — מי שאינו יכול ללכת ברגליו פטור!',
+    mishnaQuote: 'משנה חגיגה א\', א\': "הַכֹּל חַיָּבִין בִּרְאִיָּה, חוּץ מֵחֵרֵשׁ, שׁוֹטֶה, וְקָטָן, וְטֻמְטוּם, וְאַנְדְּרוֹגִינוֹס... וּמִי שֶׁאֵינוֹ יָכוֹל לַעֲלוֹת בְּרַגְלָיו"',
+    mishnaSource: 'משנה חגיגה פ"א מ"א',
+    mishnaId: 'mishna_chagigah_1_1',
   };
 
   return { demaiQuestion, overlookQuestion };
@@ -589,6 +635,10 @@ export function getChapter4Questions(lang: SupportedLanguage) {
       : isFr
       ? 'La Torah dit "Huile d\'olive pure pressée pour le luminaire" — uniquement première pression!'
       : 'נאמר בתורה "שמן זית זך כתית למאור" - רק טיפה ראשונה שיוצאת מהזית ללא שמרים כשרה למנורה!',
+    kidHint: '🌱 רמז: המנורה מאירה באור הכי צלול וטהור שיש, ישר מטיפת הזית הראשונה!',
+    mishnaQuote: 'משנה מנחות ח\', ד\': "ראשון למנורה... והראשון היוצא מראש הזית נקרא כתית זך למאור"',
+    mishnaSource: 'משנה מנחות פ"ח מ"ד',
+    mishnaId: 'mishna_menachot_8_4',
   };
 
   return { oilQuestion };
@@ -662,6 +712,10 @@ export function getChapter5Questions(lang: SupportedLanguage) {
       : isFr
       ? 'Les lévites se tenaient avec harpes et trompettes sur ces 15 marches semi-circulaires!'
       : 'על 15 המעלות העגולות הללו היו הלוויים עומדים בכינורות ובנבלים ושרים בשימחת בית השואבה!',
+    kidHint: '🌱 רמז: תזכרו את 15 שירי המעלות שבתהילים — "שיר המעלות ממעמקים קראתיך ה\'"!',
+    mishnaQuote: 'משנה סוכה ה\', ד\': "וחמש עשרה מעלות היו יורדות מעזרת ישראל לעזרת נשים כנגד חמש עשרה שיר המעלות שבתהלים"',
+    mishnaSource: 'משנה סוכה פ"ה מ"ד',
+    mishnaId: 'mishna_sukkah_5_4',
   };
 
   const altarQuestion: QuizQuestion = {
@@ -724,6 +778,10 @@ export function getChapter5Questions(lang: SupportedLanguage) {
       : isFr
       ? 'La Torah ordonne: "Un feu perpétuel brûlera sur l\'Autel, il ne s\'éteindra pas!"'
       : 'נאמר בתורה "אש תמיד תוקד על המזבח לא תכבה" - חובה להוסיף עצים בבוקר ובערב!',
+    kidHint: '🌱 רמז: המילה "תמיד" אומרת לנו שהאש לא כבית לעולם — יום ולילה!',
+    mishnaQuote: 'משנה תמיד ב\', ג\': "והציתו את האש באליתא, והיתה האש מתמרת ועולה... אש תמיד תוקד על המזבח לא תכבה"',
+    mishnaSource: 'משנה תמיד פ"ב מ"ג',
+    mishnaId: 'mishna_tamid_2_3',
   };
 
   return { stairsQuestion, altarQuestion };
@@ -797,6 +855,10 @@ export function getChapter6Questions(lang: SupportedLanguage) {
       : isFr
       ? 'La Semikha est accomplie par le propriétaire pur avec les deux mains dans le Parvis!'
       : 'סמיכה נעשית בטהרה בעזרת המקדש בשתי ידיים על ראש הבהמה לפני השחיטה!',
+    kidHint: '🌱 רמז: סומכים עם שתי הידיים בכל הכוח כדי לחבר את כל הלב והכוונה לקורבן!',
+    mishnaQuote: 'משנה מנחות ט\', ח\': "סמיכה בשתי ידים ובכל כחו הוא סומך... ותכף לסמיכה שחיטה"',
+    mishnaSource: 'משנה מנחות פ"ט מ"ח',
+    mishnaId: 'mishna_menachot_9_8',
   };
 
   const simchahQuestion: QuizQuestion = {
@@ -859,6 +921,10 @@ export function getChapter6Questions(lang: SupportedLanguage) {
       : isFr
       ? 'Les sages et les pieux dansaient avec des torches enflammées et chantaient toute la nuit!'
       : 'חסידים ואנשי מעשה היו מרקדים בפניהם באבוקות של אור ושרים תשבחות כל הלילה!',
+    kidHint: '🌱 רמז: זו הייתה השמחה הכי גדולה בעולם עם ריקודים, שירים ולפידי אש!',
+    mishnaQuote: 'משנה סוכה ה\', א\': "מי שלא ראה שמחת בית השואבה לא ראה שמחה מימיו"',
+    mishnaSource: 'משנה סוכה פ"ה מ"א',
+    mishnaId: 'mishna_sukkah_5_1',
   };
 
   return { semichahQuestion, simchahQuestion };

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ChapterId } from '../types';
 import { getLocalizedChapters } from '../data/chaptersData';
-import { Sparkles, Coins, HelpCircle, X, ChevronRight, BookOpen, Award, MessageCircle } from 'lucide-react';
+import { Sparkles, Coins, X, BookOpen, MessageCircle } from 'lucide-react';
 import { soundManager } from '../utils/audio';
 import { useLanguage, SupportedLanguage } from '../context/LanguageContext';
 
@@ -248,49 +248,49 @@ export const PriestCompanion: React.FC<PriestCompanionProps> = ({
       <div className="fixed bottom-4 right-4 z-40 flex items-center gap-2">
         <button
           onClick={handleToggle}
-          className="group relative bg-[#8B4513] hover:bg-[#5D4037] text-white p-2.5 sm:p-3 rounded-full border-4 border-[#FFD700] shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2"
+          className="group relative bg-white hover:bg-slate-50 text-slate-800 p-2 sm:p-2.5 rounded-2xl border border-slate-200 shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 active:scale-95 flex items-center gap-2.5"
           title={t('priestTitle', 'עזריה הכהן')}
         >
           {/* Priest Icon Avatar */}
-          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#FFF9E5] border-2 border-[#FFD700] flex items-center justify-center text-2xl sm:text-3xl shadow-inner relative overflow-hidden">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-2xl shadow-xs relative overflow-hidden">
             👳‍♂️
           </div>
 
           <div className="text-right hidden md:block pl-1">
-            <span className="text-xs font-black text-[#FFD700] block leading-none">
+            <span className="text-xs font-black text-slate-900 block leading-none">
               {t('priestTitle', 'עזריה הכהן')}
             </span>
-            <span className="text-[10px] text-amber-200 font-bold block leading-tight mt-0.5">
+            <span className="text-[10px] text-slate-500 font-semibold block leading-tight mt-0.5">
               {t('priestRole', 'מלווה ומדריך מקדש')}
             </span>
           </div>
 
           {/* Pulse Notification Ring if closed */}
           {!isOpen && (
-            <span className="absolute -top-1 -left-1 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full animate-ping" />
+            <span className="absolute -top-1 -left-1 w-3.5 h-3.5 bg-blue-500 border-2 border-white rounded-full animate-ping" />
           )}
         </button>
       </div>
 
       {/* Modal Dialog for Priest Companion */}
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#FFFDF5] border-4 border-[#8B4513] rounded-3xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh] text-[#5D4037]">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 sm:p-4 bg-slate-900/40 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-white border border-slate-200 rounded-3xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh] text-slate-800">
             
             {/* Header Banner */}
-            <div className="bg-[#8B4513] text-white p-4 border-b-4 border-[#FFD700] flex items-center justify-between">
+            <div className="bg-slate-50 border-b border-slate-200 p-4 sm:p-5 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-[#FFF9E5] border-2 border-[#FFD700] flex items-center justify-center text-3xl shadow-md">
+                <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center text-3xl shadow-xs">
                   👳‍♂️
                 </div>
                 <div>
-                  <h2 className="text-lg sm:text-xl font-black text-[#FFD700] font-heading flex items-center gap-1.5">
+                  <h2 className="text-lg sm:text-xl font-black text-slate-900 font-heading flex items-center gap-1.5">
                     {t('priestTitle', 'עזריה הכהן')}
-                    <span className="text-xs bg-[#FFD700] text-[#8B4513] px-2 py-0.5 rounded-full font-bold">
+                    <span className="text-[11px] bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded-full font-bold">
                       {t('priestCompanion', 'מדריך המסע')}
                     </span>
                   </h2>
-                  <p className="text-xs text-amber-100 font-medium">
+                  <p className="text-xs text-slate-500 font-medium">
                     📍 {currentChapterMeta.title} ({currentChapterMeta.locationName})
                   </p>
                 </div>
@@ -298,26 +298,26 @@ export const PriestCompanion: React.FC<PriestCompanionProps> = ({
 
               <button
                 onClick={handleToggle}
-                className="p-1.5 bg-[#FFF9E5] hover:bg-[#FFD700] text-[#8B4513] rounded-xl border border-[#8B4513] transition-all"
+                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Navigation Tabs inside Priest Dialog */}
-            <div className="flex border-b-2 border-[#D2B48C] bg-[#FFF9E5] px-3 pt-2 gap-2 text-xs font-bold">
+            <div className="flex border-b border-slate-100 bg-white px-4 pt-2 gap-2 text-xs font-bold">
               <button
                 onClick={() => {
                   soundManager.playClick();
                   setActiveTab('advice');
                 }}
-                className={`pb-2 px-3 border-b-4 transition-all flex items-center gap-1 ${
+                className={`pb-2.5 px-3 border-b-2 transition-all flex items-center gap-1.5 ${
                   activeTab === 'advice'
-                    ? 'border-[#8B4513] text-[#8B4513] font-black'
-                    : 'border-transparent text-[#8B4513]/60 hover:text-[#8B4513]'
+                    ? 'border-blue-600 text-blue-700 font-black'
+                    : 'border-transparent text-slate-500 hover:text-slate-800'
                 }`}
               >
-                <MessageCircle className="w-4 h-4 text-amber-600" />
+                <MessageCircle className="w-4 h-4 text-blue-600" />
                 <span>{t('adviceAndGuide', 'עצות והנחיות')}</span>
               </button>
 
@@ -326,13 +326,13 @@ export const PriestCompanion: React.FC<PriestCompanionProps> = ({
                   soundManager.playClick();
                   setActiveTab('coins_info');
                 }}
-                className={`pb-2 px-3 border-b-4 transition-all flex items-center gap-1 ${
+                className={`pb-2.5 px-3 border-b-2 transition-all flex items-center gap-1.5 ${
                   activeTab === 'coins_info'
-                    ? 'border-[#8B4513] text-[#8B4513] font-black'
-                    : 'border-transparent text-[#8B4513]/60 hover:text-[#8B4513]'
+                    ? 'border-blue-600 text-blue-700 font-black'
+                    : 'border-transparent text-slate-500 hover:text-slate-800'
                 }`}
               >
-                <Coins className="w-4 h-4 text-amber-600" />
+                <Coins className="w-4 h-4 text-amber-500" />
                 <span>{t('whyCoins', 'למה משמשים המטבעות?')}</span>
               </button>
 
@@ -341,10 +341,10 @@ export const PriestCompanion: React.FC<PriestCompanionProps> = ({
                   soundManager.playClick();
                   setActiveTab('rank');
                 }}
-                className={`pb-2 px-3 border-b-4 transition-all flex items-center gap-1 ${
+                className={`pb-2.5 px-3 border-b-2 transition-all flex items-center gap-1.5 ${
                   activeTab === 'rank'
-                    ? 'border-[#8B4513] text-[#8B4513] font-black'
-                    : 'border-transparent text-[#8B4513]/60 hover:text-[#8B4513]'
+                    ? 'border-blue-600 text-blue-700 font-black'
+                    : 'border-transparent text-slate-500 hover:text-slate-800'
                 }`}
               >
                 <Sparkles className="w-4 h-4 text-amber-500" />
@@ -353,28 +353,28 @@ export const PriestCompanion: React.FC<PriestCompanionProps> = ({
             </div>
 
             {/* Content Body */}
-            <div className="p-4 sm:p-5 overflow-y-auto space-y-4">
+            <div className="p-5 overflow-y-auto space-y-4">
               
               {/* TAB 1: ADVICE & DIALOG */}
               {activeTab === 'advice' && (
                 <div className="space-y-4">
                   {/* Greeting Box */}
-                  <div className="bg-[#FDF6E3] p-4 rounded-2xl border-2 border-[#8B4513] relative">
-                    <p className="text-sm font-black text-[#8B4513] mb-2 leading-relaxed">
-                      💬 "{wisdom.greeting}"
+                  <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+                    <p className="text-sm font-black text-slate-900 mb-2 leading-relaxed">
+                      💬 &ldquo;{wisdom.greeting}&rdquo;
                     </p>
-                    <p className="text-xs text-[#5D4037] font-bold leading-relaxed">
-                      🎯 <span className="underline">Mission:</span> {wisdom.advice}
+                    <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
+                      🎯 <span className="font-bold text-slate-800">משימה:</span> {wisdom.advice}
                     </p>
                   </div>
 
                   {/* Halakhic Fact Card */}
-                  <div className="bg-amber-50 p-3.5 rounded-2xl border-2 border-amber-300">
-                    <div className="flex items-center gap-1.5 font-black text-xs text-[#8B4513] mb-1">
-                      <BookOpen className="w-4 h-4 text-amber-600" />
+                  <div className="bg-blue-50/50 p-4 rounded-2xl border border-blue-200/70">
+                    <div className="flex items-center gap-1.5 font-bold text-xs text-blue-900 mb-1">
+                      <BookOpen className="w-4 h-4 text-blue-600" />
                       <span>{t('halakhaFact', 'דבר הלכה מעזריה הכהן')}:</span>
                     </div>
-                    <p className="text-xs text-[#5D4037] font-medium leading-relaxed">
+                    <p className="text-xs sm:text-sm text-blue-950 font-medium leading-relaxed">
                       {wisdom.halakhaFact}
                     </p>
                   </div>
@@ -384,22 +384,22 @@ export const PriestCompanion: React.FC<PriestCompanionProps> = ({
               {/* TAB 2: EXPLAINING COINS & STARS */}
               {activeTab === 'coins_info' && (
                 <div className="space-y-3">
-                  <div className="bg-amber-50 p-3.5 rounded-2xl border-2 border-amber-400">
-                    <div className="flex items-center gap-2 text-sm font-black text-[#8B4513] mb-1">
+                  <div className="bg-amber-50/60 p-4 rounded-2xl border border-amber-200">
+                    <div className="flex items-center gap-2 text-sm font-black text-amber-950 mb-1">
                       <Coins className="w-5 h-5 text-amber-600" />
                       <span>{t('coins', 'מטבעות')} ({coins})</span>
                     </div>
-                    <p className="text-xs text-[#5D4037] font-bold leading-relaxed">
+                    <p className="text-xs sm:text-sm text-amber-900 font-medium leading-relaxed">
                       {t('whyCoins', 'מטבעות המשחק מדמים את המעות ההלכתיות')}
                     </p>
                   </div>
 
-                  <div className="bg-amber-100/60 p-3.5 rounded-2xl border-2 border-amber-500">
-                    <div className="flex items-center gap-2 text-sm font-black text-[#8B4513] mb-1">
-                      <Sparkles className="w-5 h-5 text-amber-500" />
+                  <div className="bg-blue-50/60 p-4 rounded-2xl border border-blue-200">
+                    <div className="flex items-center gap-2 text-sm font-black text-blue-950 mb-1">
+                      <Sparkles className="w-5 h-5 text-blue-600" />
                       <span>{t('stars', 'כוכבי חכמה')} ({stars})</span>
                     </div>
-                    <p className="text-xs text-[#5D4037] font-bold leading-relaxed">
+                    <p className="text-xs sm:text-sm text-blue-900 font-medium leading-relaxed">
                       {t('learningRank', 'כוכבי החכמה אינם רק תחרות - הם מייצגים את עומק הידע והבנת ההלכה שרכשת!')}
                     </p>
                   </div>
@@ -409,19 +409,19 @@ export const PriestCompanion: React.FC<PriestCompanionProps> = ({
               {/* TAB 3: RANK & MASTERY */}
               {activeTab === 'rank' && (
                 <div className="space-y-3 text-center">
-                  <div className="bg-[#FDF6E3] p-4 rounded-2xl border-2 border-[#8B4513]">
-                    <span className="text-xs text-[#8B4513] font-bold block mb-1">{t('learningRank', 'דרגת הלמידה')}:</span>
-                    <h3 className="text-xl font-black text-[#8B4513] font-heading mb-1">
+                  <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                    <span className="text-xs text-slate-500 font-bold block mb-1">{t('learningRank', 'דרגת הלמידה')}:</span>
+                    <h3 className="text-xl font-black text-slate-900 font-heading mb-1.5">
                       {currentRank.title}
                     </h3>
-                    <span className="inline-block bg-[#8B4513] text-[#FFD700] text-xs font-black px-3 py-1 rounded-full border border-[#FFD700]">
+                    <span className="inline-block bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1 rounded-full border border-blue-200">
                       {currentRank.badge}
                     </span>
 
-                    <div className="mt-4 pt-3 border-t border-[#D2B48C] text-xs font-bold text-[#5D4037] space-y-1">
-                      <p>✨ {t('stars', 'כוכבים')}: <span className="font-black text-[#8B4513]">{stars}</span></p>
-                      <p>🪙 {t('coins', 'מטבעות')}: <span className="font-black text-[#8B4513]">{coins}</span></p>
-                      <p>📜 Tasks Completed: <span className="font-black text-[#8B4513]">{completedTasksCount}</span></p>
+                    <div className="mt-4 pt-3 border-t border-slate-200 text-xs font-medium text-slate-600 space-y-1">
+                      <p>✨ {t('stars', 'כוכבים')}: <span className="font-black text-slate-900">{stars}</span></p>
+                      <p>🪙 {t('coins', 'מטבעות')}: <span className="font-black text-slate-900">{coins}</span></p>
+                      <p>📜 משימות שהושלמו: <span className="font-black text-slate-900">{completedTasksCount}</span></p>
                     </div>
                   </div>
                 </div>
@@ -430,10 +430,10 @@ export const PriestCompanion: React.FC<PriestCompanionProps> = ({
             </div>
 
             {/* Footer Close */}
-            <div className="p-3 bg-[#FFF9E5] border-t-2 border-[#D2B48C] text-center">
+            <div className="p-3.5 bg-slate-50 border-t border-slate-200 text-center">
               <button
                 onClick={handleToggle}
-                className="bg-[#8B4513] hover:bg-[#5D4037] text-white font-bold text-xs px-6 py-2 rounded-xl shadow-md transition-all active:translate-y-0.5"
+                className="bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs px-6 py-2 rounded-xl shadow-xs transition-all active:scale-95"
               >
                 {t('continueJourney', 'תודה עזריה! נמשיך במסע')} 🎒
               </button>
@@ -445,4 +445,3 @@ export const PriestCompanion: React.FC<PriestCompanionProps> = ({
     </>
   );
 };
-

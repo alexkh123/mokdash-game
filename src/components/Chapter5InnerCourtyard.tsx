@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Music2, CheckCircle2, ArrowLeft, Sparkles, Flame, Check, X } from 'lucide-react';
+import { Music2, CheckCircle2, ArrowLeft, Sparkles, Flame, Check, X, BookOpen } from 'lucide-react';
 import { soundManager } from '../utils/audio';
 import { OptionalBonusQuiz, BonusQuestion } from './OptionalBonusQuiz';
 import { useLanguage } from '../context/LanguageContext';
+import { useDifficulty } from '../context/DifficultyContext';
 import { getChapterContent } from '../data/localizedChapterContent';
 import { shuffleQuestion } from '../utils/shuffle';
 
@@ -64,6 +65,7 @@ export const Chapter5InnerCourtyard: React.FC<Chapter5InnerCourtyardProps> = ({
   completedTasks,
 }) => {
   const { language, t } = useLanguage();
+  const { difficulty, config: diffConfig, openMishnaModal } = useDifficulty();
   const chapterContent = getChapterContent(language);
   // Task 1: Levite Instruments State & Quiz
   const [playedHarp, setPlayedHarp] = useState<boolean>(false);
@@ -182,90 +184,111 @@ export const Chapter5InnerCourtyard: React.FC<Chapter5InnerCourtyardProps> = ({
   return (
     <div className="space-y-6">
       {/* Intro Banner */}
-      <div className="bg-[#FFD700] p-4 sm:p-5 rounded-3xl border-4 border-[#8B4513] shadow-md text-[#8B4513]">
-        <h2 className="text-xl sm:text-2xl font-black font-heading mb-1">
+      <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm text-slate-800">
+        <h2 className="text-xl sm:text-2xl font-black font-heading mb-1 text-slate-900">
           {chapterContent.c5.title}
         </h2>
-        <p className="text-xs sm:text-sm font-bold leading-relaxed">
+        <p className="text-sm sm:text-base font-medium text-slate-600 leading-relaxed">
           {chapterContent.c5.subTitle}
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
         {/* TASK 1: LEVITE ORCHESTRA & STAIRS QUIZ */}
-        <div className="bg-[#FFF9E5] border-4 border-[#D2B48C] rounded-3xl p-4 sm:p-5 shadow-md flex flex-col justify-between text-[#5D4037]">
+        <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between text-slate-800">
           <div>
-            <div className="flex items-center justify-between mb-3 border-b-2 border-[#D2B48C] pb-2">
-              <span className="text-xs font-bold bg-[#8B4513] text-white px-3 py-1 rounded-xl">
+            <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+              <span className="text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1 rounded-xl">
                 משימה 1
               </span>
               {completedTasks.includes('c5_orchestra') && (
-                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1">
+                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200">
                   <CheckCircle2 className="w-4 h-4" /> הושלם!
                 </span>
               )}
             </div>
 
-            <h3 className="text-lg font-bold text-[#8B4513] mb-1 flex items-center gap-2">
-              <Music2 className="w-5 h-5 text-[#8B4513]" /> תזמורת הלוויים ושער ניקנור
+            <h3 className="text-lg font-black text-slate-900 mb-2 flex items-center gap-2">
+              <Music2 className="w-5 h-5 text-indigo-600" /> תזמורת הלוויים ושער ניקנור
             </h3>
 
-            <p className="text-xs text-[#5D4037] font-medium mb-3">
+            <p className="text-xs sm:text-sm text-slate-600 font-medium mb-3 leading-relaxed">
               נגן בשלושת הכלים וענה על שאלת המשנה במסכת מידות:
             </p>
 
-            <div className="grid grid-cols-3 gap-2 mb-3">
+            <div className="grid grid-cols-3 gap-2.5 mb-4">
               <button
                 disabled={playedHarp}
                 onClick={() => handlePlayInstrument('harp')}
-                className={`p-2.5 rounded-2xl border-2 transition-all flex flex-col items-center gap-1 text-center ${
+                className={`p-3 rounded-2xl border transition-all flex flex-col items-center gap-1.5 text-center shadow-xs ${
                   playedHarp
-                    ? 'bg-emerald-100 border-emerald-600 text-emerald-900'
-                    : 'bg-[#FDF6E3] hover:bg-[#FFD700] border-[#8B4513] shadow-sm active:translate-y-0.5'
+                    ? 'bg-emerald-50 border-emerald-300 text-emerald-900 font-bold'
+                    : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-800 active:scale-98'
                 }`}
               >
-                <span className="text-2xl">🪕</span>
-                <span className="text-xs font-bold text-[#8B4513]">נבל</span>
-                {playedHarp ? <span className="text-[10px] text-emerald-700 font-bold">✓ נוגן</span> : <span className="text-[10px] bg-[#8B4513] text-white px-2 py-0.5 rounded-xl font-bold">נגן</span>}
+                <span className="text-3xl">🪕</span>
+                <span className="text-xs font-bold">נבל</span>
+                {playedHarp ? <span className="text-[11px] text-emerald-700 font-bold">✓ נוגן</span> : <span className="text-[11px] bg-slate-800 text-white px-2.5 py-0.5 rounded-xl font-bold">נגן</span>}
               </button>
 
               <button
                 disabled={playedLyre}
                 onClick={() => handlePlayInstrument('lyre')}
-                className={`p-2.5 rounded-2xl border-2 transition-all flex flex-col items-center gap-1 text-center ${
+                className={`p-3 rounded-2xl border transition-all flex flex-col items-center gap-1.5 text-center shadow-xs ${
                   playedLyre
-                    ? 'bg-emerald-100 border-emerald-600 text-emerald-900'
-                    : 'bg-[#FDF6E3] hover:bg-[#FFD700] border-[#8B4513] shadow-sm active:translate-y-0.5'
+                    ? 'bg-emerald-50 border-emerald-300 text-emerald-900 font-bold'
+                    : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-800 active:scale-98'
                 }`}
               >
-                <span className="text-2xl">🎻</span>
-                <span className="text-xs font-bold text-[#8B4513]">כינור</span>
-                {playedLyre ? <span className="text-[10px] text-emerald-700 font-bold">✓ נוגן</span> : <span className="text-[10px] bg-[#8B4513] text-white px-2 py-0.5 rounded-xl font-bold">נגן</span>}
+                <span className="text-3xl">🎻</span>
+                <span className="text-xs font-bold">כינור</span>
+                {playedLyre ? <span className="text-[11px] text-emerald-700 font-bold">✓ נוגן</span> : <span className="text-[11px] bg-slate-800 text-white px-2.5 py-0.5 rounded-xl font-bold">נגן</span>}
               </button>
 
               <button
                 disabled={playedCymbals}
                 onClick={() => handlePlayInstrument('cymbals')}
-                className={`p-2.5 rounded-2xl border-2 transition-all flex flex-col items-center gap-1 text-center ${
+                className={`p-3 rounded-2xl border transition-all flex flex-col items-center gap-1.5 text-center shadow-xs ${
                   playedCymbals
-                    ? 'bg-emerald-100 border-emerald-600 text-emerald-900'
-                    : 'bg-[#FDF6E3] hover:bg-[#FFD700] border-[#8B4513] shadow-sm active:translate-y-0.5'
+                    ? 'bg-emerald-50 border-emerald-300 text-emerald-900 font-bold'
+                    : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-800 active:scale-98'
                 }`}
               >
-                <span className="text-2xl">🥁</span>
-                <span className="text-xs font-bold text-[#8B4513]">מצלתיים</span>
-                {playedCymbals ? <span className="text-[10px] text-emerald-700 font-bold">✓ נוגן</span> : <span className="text-[10px] bg-[#8B4513] text-white px-2 py-0.5 rounded-xl font-bold">נגן</span>}
+                <span className="text-3xl">🥁</span>
+                <span className="text-xs font-bold">מצלתיים</span>
+                {playedCymbals ? <span className="text-[11px] text-emerald-700 font-bold">✓ נוגן</span> : <span className="text-[11px] bg-slate-800 text-white px-2.5 py-0.5 rounded-xl font-bold">נגן</span>}
               </button>
             </div>
 
             {/* Stairs Quiz Box */}
-            <div className="bg-[#FDF6E3] border-2 border-[#8B4513] p-2.5 rounded-2xl shadow-sm">
-              <p className="text-xs font-bold text-[#8B4513] mb-1.5 leading-tight">
+            <div className="bg-slate-50 border border-slate-200 p-3.5 rounded-2xl shadow-xs">
+              <p className="text-xs sm:text-sm font-bold text-slate-900 mb-2 leading-snug">
                 {stairsQuestion.question}
               </p>
 
-              <div className="space-y-1">
+              {/* Kid Hint */}
+              {diffConfig.hasVisualHints && (
+                <div className="bg-emerald-50 border border-emerald-200 text-emerald-950 p-2 rounded-xl text-xs font-semibold mb-2.5 text-right shadow-xs">
+                  🌱 רמז: זוכרים את "שיר המעלות" בתהילים? ישנם 15 פרקים כאלה!
+                </div>
+              )}
+
+              {/* Mishna Citation */}
+              {diffConfig.hasMishnaCitations && (
+                <div className="bg-purple-50 border border-purple-200 text-purple-950 p-2 rounded-xl text-xs font-semibold mb-2.5 flex items-center justify-between gap-2 text-right shadow-xs">
+                  <span className="leading-snug">משנה סוכה פ"ה מ"ד: חמש עשרה מעלות כנגד ט"ו שיר המעלות</span>
+                  <button
+                    onClick={() => openMishnaModal('mishna_sukka_stairs')}
+                    className="bg-purple-700 hover:bg-purple-800 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg shrink-0 flex items-center gap-1 shadow-xs transition-all"
+                  >
+                    <BookOpen className="w-3 h-3" />
+                    <span>עיין במשנה</span>
+                  </button>
+                </div>
+              )}
+
+              <div className="space-y-1.5">
                 {stairsQuestion.options.map((opt, optIdx) => {
                   const isSelected = selectedStairsOption === optIdx;
                   const isStairsCorrect = selectedStairsOption === stairsQuestion.correctOption;
@@ -275,14 +298,14 @@ export const Chapter5InnerCourtyard: React.FC<Chapter5InnerCourtyardProps> = ({
                       key={optIdx}
                       disabled={isStairsCorrect}
                       onClick={() => handleAnswerStairsQuiz(optIdx)}
-                      className={`w-full p-1.5 rounded-xl text-xs font-bold text-right transition-all border ${
+                      className={`w-full p-2 rounded-xl text-xs sm:text-sm font-semibold text-right transition-all border ${
                         isStairsCorrect
                           ? isSelected
-                            ? 'bg-emerald-100 border-emerald-600 text-emerald-900 font-black'
-                            : 'bg-white opacity-50 border-gray-300'
+                            ? 'bg-emerald-600 text-white border-emerald-600 font-bold shadow-xs'
+                            : 'bg-white opacity-50 border-slate-200'
                           : isSelected
-                          ? 'bg-rose-100 border-rose-600 text-rose-900 font-bold'
-                          : 'bg-white border-[#D2B48C] hover:bg-[#FFD700] text-[#8B4513]'
+                          ? 'bg-rose-600 text-white border-rose-600 font-bold'
+                          : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700 shadow-xs'
                       }`}
                     >
                       <span>{opt}</span>
@@ -293,12 +316,12 @@ export const Chapter5InnerCourtyard: React.FC<Chapter5InnerCourtyardProps> = ({
 
               {stairsQuizAnswered && (
                 selectedStairsOption === stairsQuestion.correctOption ? (
-                  <p className="text-[10px] text-emerald-800 font-bold mt-1.5 pt-1 border-t border-[#D2B48C]">
+                  <p className="text-xs text-emerald-800 font-bold mt-2 pt-1.5 border-t border-emerald-200">
                     💡 "חמש עשרה מעלות עולות מתוכה לתוך עזרת ישראל, כנגד חמש עשרה שיר המעלות שבתהילים, שעליהן הלוויים אומרים בשיר"!
                   </p>
                 ) : (
-                  <div className="mt-1.5 text-xs font-bold text-rose-800 bg-rose-100 p-2 rounded-xl border border-rose-300 flex items-center gap-1.5">
-                    <X className="w-4 h-4 text-rose-700" />
+                  <div className="mt-2 text-xs font-bold text-rose-800 bg-rose-50 p-2 rounded-xl border border-rose-200 flex items-center gap-1.5">
+                    <X className="w-4 h-4 text-rose-600" />
                     <span>תשובה שגויה! נסה שנית.</span>
                   </div>
                 )
@@ -306,40 +329,40 @@ export const Chapter5InnerCourtyard: React.FC<Chapter5InnerCourtyardProps> = ({
             </div>
           </div>
 
-          <div className="text-xs bg-[#FDF6E3] p-2 rounded-xl border-2 border-[#D2B48C] text-[#8B4513] text-center font-bold">
+          <div className="text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-slate-600 text-center font-bold mt-2">
             סטטוס: {playedHarp && playedLyre && playedCymbals && selectedStairsOption === stairsQuestion.correctOption ? 'הושלם בהצטיינות!' : 'נגן בכל הכלים וענה על השאלה'}
           </div>
         </div>
 
         {/* TASK 2: ALTAR WOOD & MA'ARACHA QUIZ */}
-        <div className="bg-[#FFF9E5] border-4 border-[#D2B48C] rounded-3xl p-4 sm:p-5 shadow-md flex flex-col justify-between text-[#5D4037]">
+        <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between text-slate-800">
           <div>
-            <div className="flex items-center justify-between mb-3 border-b-2 border-[#D2B48C] pb-2">
-              <span className="text-xs font-bold bg-[#8B4513] text-white px-3 py-1 rounded-xl">
+            <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+              <span className="text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1 rounded-xl">
                 משימה 2
               </span>
               {completedTasks.includes('c5_altar_logs') && (
-                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1">
+                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200">
                   <CheckCircle2 className="w-4 h-4" /> הושלם!
                 </span>
               )}
             </div>
 
-            <h3 className="text-lg font-bold text-[#8B4513] mb-1 flex items-center gap-2">
-              <Flame className="w-5 h-5 text-[#8B4513]" /> אש המזבח והלכות המערכה
+            <h3 className="text-lg font-black text-slate-900 mb-2 flex items-center gap-2">
+              <Flame className="w-5 h-5 text-amber-500" /> אש המזבח והלכות המערכה
             </h3>
 
-            <p className="text-xs text-[#5D4037] font-medium mb-2">
+            <p className="text-xs sm:text-sm text-slate-600 font-medium mb-3 leading-relaxed">
               הנח 4 גזעי עץ וענה על שאלת המשנה במסכת יומא:
             </p>
 
             <button
               disabled={logsPlaced >= 4}
               onClick={handlePlaceLogOnAltar}
-              className={`w-full py-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 mb-3 shadow-md ${
+              className={`w-full py-2.5 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2 mb-3 shadow-xs active:scale-98 ${
                 logsPlaced >= 4
-                  ? 'bg-emerald-100 text-emerald-900 border-2 border-emerald-600'
-                  : 'bg-[#FFD700] hover:bg-yellow-300 text-[#8B4513] border-b-4 border-amber-800 active:translate-y-0.5'
+                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold'
+                  : 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm shadow-blue-200'
               }`}
             >
               <Sparkles className="w-4 h-4" />
@@ -347,12 +370,33 @@ export const Chapter5InnerCourtyard: React.FC<Chapter5InnerCourtyardProps> = ({
             </button>
 
             {/* Altar Quiz Box */}
-            <div className="bg-[#FDF6E3] border-2 border-[#8B4513] p-2.5 rounded-2xl shadow-sm">
-              <p className="text-xs font-bold text-[#8B4513] mb-1.5 leading-tight">
+            <div className="bg-slate-50 border border-slate-200 p-3.5 rounded-2xl shadow-xs">
+              <p className="text-xs sm:text-sm font-bold text-slate-900 mb-2 leading-snug">
                 {altarQuestion.question}
               </p>
 
-              <div className="space-y-1">
+              {/* Kid Hint */}
+              {diffConfig.hasVisualHints && (
+                <div className="bg-emerald-50 border border-emerald-200 text-emerald-950 p-2 rounded-xl text-xs font-semibold mb-2.5 text-right shadow-xs">
+                  🌱 רמז: על המזבח היו 3 ערימות אש שונות - לקורבנות, לקטורת ולקיום האש!
+                </div>
+              )}
+
+              {/* Mishna Citation */}
+              {diffConfig.hasMishnaCitations && (
+                <div className="bg-purple-50 border border-purple-200 text-purple-950 p-2 rounded-xl text-xs font-semibold mb-2.5 flex items-center justify-between gap-2 text-right shadow-xs">
+                  <span className="leading-snug">משנה יומא פ"ד מ"ו: בשלוש מערכות היה המזבח נעשה</span>
+                  <button
+                    onClick={() => openMishnaModal('mishna_yoma_altar')}
+                    className="bg-purple-700 hover:bg-purple-800 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg shrink-0 flex items-center gap-1 shadow-xs transition-all"
+                  >
+                    <BookOpen className="w-3 h-3" />
+                    <span>עיין במשנה</span>
+                  </button>
+                </div>
+              )}
+
+              <div className="space-y-1.5">
                 {altarQuestion.options.map((opt, optIdx) => {
                   const isSelected = selectedAltarOption === optIdx;
                   const isAltarCorrect = selectedAltarOption === altarQuestion.correctOption;
@@ -362,14 +406,14 @@ export const Chapter5InnerCourtyard: React.FC<Chapter5InnerCourtyardProps> = ({
                       key={optIdx}
                       disabled={isAltarCorrect}
                       onClick={() => handleAnswerAltarQuiz(optIdx)}
-                      className={`w-full p-1.5 rounded-xl text-xs font-bold text-right transition-all border ${
+                      className={`w-full p-2 rounded-xl text-xs sm:text-sm font-semibold text-right transition-all border ${
                         isAltarCorrect
                           ? isSelected
-                            ? 'bg-emerald-100 border-emerald-600 text-emerald-900 font-black'
-                            : 'bg-white opacity-50 border-gray-300'
+                            ? 'bg-emerald-600 text-white border-emerald-600 font-bold shadow-xs'
+                            : 'bg-white opacity-50 border-slate-200'
                           : isSelected
-                          ? 'bg-rose-100 border-rose-600 text-rose-900 font-bold'
-                          : 'bg-white border-[#D2B48C] hover:bg-[#FFD700] text-[#8B4513]'
+                          ? 'bg-rose-600 text-white border-rose-600 font-bold'
+                          : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700 shadow-xs'
                       }`}
                     >
                       <span>{opt}</span>
@@ -380,12 +424,12 @@ export const Chapter5InnerCourtyard: React.FC<Chapter5InnerCourtyardProps> = ({
 
               {altarQuizAnswered && (
                 selectedAltarOption === altarQuestion.correctOption ? (
-                  <p className="text-[10px] text-emerald-800 font-bold mt-1.5 pt-1 border-t border-[#D2B48C]">
+                  <p className="text-xs text-emerald-800 font-bold mt-2 pt-1.5 border-t border-emerald-200">
                     💡 לפי המשנה במסכת יומא פ"ד: "בשלוש מערכות היה המזבח נעשה בו ביום - מערכה גדולה, מערכה שנייה של קטורת, ומערכה שלישית של קיום האש"!
                   </p>
                 ) : (
-                  <div className="mt-1.5 text-xs font-bold text-rose-800 bg-rose-100 p-2 rounded-xl border border-rose-300 flex items-center gap-1.5">
-                    <X className="w-4 h-4 text-rose-700" />
+                  <div className="mt-2 text-xs font-bold text-rose-800 bg-rose-50 p-2 rounded-xl border border-rose-200 flex items-center gap-1.5">
+                    <X className="w-4 h-4 text-rose-600" />
                     <span>תשובה שגויה! נסה שנית.</span>
                   </div>
                 )
@@ -393,7 +437,7 @@ export const Chapter5InnerCourtyard: React.FC<Chapter5InnerCourtyardProps> = ({
             </div>
           </div>
 
-          <div className="text-xs bg-[#FDF6E3] p-2 rounded-xl border-2 border-[#D2B48C] text-[#8B4513] text-center font-bold">
+          <div className="text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-slate-600 text-center font-bold mt-2">
             סטטוס: {logsPlaced >= 4 && altarQuizAnswered ? 'הושלם בהצטיינות!' : 'סידר גזעים וענה על השאלה'}
           </div>
         </div>
@@ -409,10 +453,10 @@ export const Chapter5InnerCourtyard: React.FC<Chapter5InnerCourtyardProps> = ({
       />
 
       {/* Chapter Navigation */}
-      <div className="flex items-center justify-between bg-[#FFF9E5] border-4 border-[#D2B48C] p-4 rounded-3xl shadow-md text-[#8B4513]">
+      <div className="flex items-center justify-between bg-white border border-slate-200 p-5 sm:p-6 rounded-3xl shadow-sm text-slate-800">
         <div>
-          <span className="text-xs text-[#8B4513]/80 font-bold block">{t('progressInChapter', 'התקדמות בפרק ה\'')}</span>
-          <span className="text-sm font-black text-[#8B4513]">
+          <span className="text-xs text-slate-500 font-bold block">{t('progressInChapter', 'התקדמות בפרק ה\'')}</span>
+          <span className="text-base sm:text-lg font-black text-slate-900">
             {completedTasks.filter((task) => task.startsWith('c5_')).length} / 2 {t('tasksCompleted', 'משימות הושלמו')}
           </span>
         </div>
@@ -423,13 +467,13 @@ export const Chapter5InnerCourtyard: React.FC<Chapter5InnerCourtyardProps> = ({
             soundManager.playSuccess();
             onNextChapter();
           }}
-          className={`px-6 py-3 rounded-2xl font-black text-sm flex items-center gap-2 shadow-lg transition-all ${
+          className={`px-6 py-3 rounded-2xl font-bold text-sm flex items-center gap-2 shadow-xs transition-all active:scale-98 ${
             canProgress
-              ? 'bg-[#FF4444] hover:bg-red-600 text-white border-b-4 border-red-800 active:translate-y-0.5 animate-bounce'
-              : 'bg-gray-200 text-gray-500 border-2 border-gray-300 cursor-not-allowed'
+              ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm shadow-blue-200'
+              : 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
           }`}
         >
-          <span>{t('nextChapterBtn', 'עבור להקשר והשמחה!')}</span>
+          <span>{t('nextChapterBtn', 'עבור להקרבה והשמחה!')}</span>
           <ArrowLeft className="w-4 h-4" />
         </button>
       </div>

@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Hand, Flame, Award, CheckCircle2, Sparkles, HeartHandshake, Check, X } from 'lucide-react';
+import { Hand, Flame, Award, CheckCircle2, Sparkles, HeartHandshake, Check, X, BookOpen } from 'lucide-react';
 import { soundManager } from '../utils/audio';
 import { OptionalBonusQuiz, BonusQuestion } from './OptionalBonusQuiz';
 import { useLanguage } from '../context/LanguageContext';
+import { useDifficulty } from '../context/DifficultyContext';
 import { getChapterContent } from '../data/localizedChapterContent';
 import { shuffleQuestion } from '../utils/shuffle';
 
@@ -64,6 +65,7 @@ export const Chapter6SacrificeJoy: React.FC<Chapter6SacrificeJoyProps> = ({
   completedTasks,
 }) => {
   const { language, t } = useLanguage();
+  const { difficulty, config: diffConfig, openMishnaModal } = useDifficulty();
   const chapterContent = getChapterContent(language);
   // Task 1: Semichah Hold Progress & Halakhic Quiz
   const [semichahProgress, setSemichahProgress] = useState<number>(0);
@@ -182,46 +184,46 @@ export const Chapter6SacrificeJoy: React.FC<Chapter6SacrificeJoyProps> = ({
   return (
     <div className="space-y-6">
       {/* Intro Banner */}
-      <div className="bg-[#FFD700] p-4 sm:p-5 rounded-3xl border-4 border-[#8B4513] shadow-md text-[#8B4513]">
-        <h2 className="text-xl sm:text-2xl font-black font-heading mb-1">
+      <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm text-slate-800">
+        <h2 className="text-xl sm:text-2xl font-black font-heading mb-1 text-slate-900">
           {chapterContent.c6.title}
         </h2>
-        <p className="text-xs sm:text-sm font-bold leading-relaxed">
+        <p className="text-sm sm:text-base font-medium text-slate-600 leading-relaxed">
           {chapterContent.c6.subTitle}
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* TASK 1: SEMICHAH LAWS & QUIZ */}
-        <div className="bg-[#FFF9E5] border-4 border-[#D2B48C] rounded-3xl p-4 sm:p-5 shadow-md flex flex-col justify-between text-[#5D4037]">
+        <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between text-slate-800">
           <div>
-            <div className="flex items-center justify-between mb-3 border-b-2 border-[#D2B48C] pb-2">
-              <span className="text-xs font-bold bg-[#8B4513] text-white px-3 py-1 rounded-xl">
+            <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+              <span className="text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1 rounded-xl">
                 משימה 1
               </span>
               {completedTasks.includes('c6_semichah') && (
-                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1">
+                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200">
                   <CheckCircle2 className="w-4 h-4" /> הושלם!
                 </span>
               )}
             </div>
 
-            <h3 className="text-lg font-bold text-[#8B4513] mb-1 flex items-center gap-2">
-              <Hand className="w-5 h-5 text-[#8B4513]" /> מצוות סמיכה והלכותיה
+            <h3 className="text-lg font-black text-slate-900 mb-2 flex items-center gap-2">
+              <Hand className="w-5 h-5 text-blue-600" /> מצוות סמיכה והלכותיה
             </h3>
 
-            <p className="text-xs text-[#5D4037] font-medium mb-2">
+            <p className="text-xs sm:text-sm text-slate-600 font-medium mb-3 leading-relaxed">
               סמוך ידיך על ראש הבהמה וענה על שאלת המשנה במנחות:
             </p>
 
             <button
               disabled={semichahProgress >= 100}
               onClick={handleHoldSemichah}
-              className={`w-full py-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 mb-3 shadow-md ${
+              className={`w-full py-2.5 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2 mb-3 shadow-xs active:scale-98 ${
                 semichahProgress >= 100
-                  ? 'bg-emerald-100 text-emerald-900 border-2 border-emerald-600'
-                  : 'bg-[#FFD700] hover:bg-yellow-300 text-[#8B4513] border-b-4 border-amber-800 active:translate-y-0.5'
+                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold'
+                  : 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm shadow-blue-200'
               }`}
             >
               <Sparkles className="w-4 h-4" />
@@ -229,12 +231,33 @@ export const Chapter6SacrificeJoy: React.FC<Chapter6SacrificeJoyProps> = ({
             </button>
 
             {/* Semichah Quiz Box */}
-            <div className="bg-[#FDF6E3] border-2 border-[#8B4513] p-2.5 rounded-2xl shadow-sm">
-              <p className="text-xs font-bold text-[#8B4513] mb-1.5 leading-tight">
+            <div className="bg-slate-50 border border-slate-200 p-3.5 rounded-2xl shadow-xs">
+              <p className="text-xs sm:text-sm font-bold text-slate-900 mb-2 leading-snug">
                 {semichahQuestion.question}
               </p>
 
-              <div className="space-y-1">
+              {/* Kid Hint */}
+              {diffConfig.hasVisualHints && (
+                <div className="bg-emerald-50 border border-emerald-200 text-emerald-950 p-2 rounded-xl text-xs font-semibold mb-2.5 text-right shadow-xs">
+                  🌱 רמז לעולה הצעיר: מניחים את שתי הידיים בין שתי קרני הבהמה וסומכים בכל הכוח!
+                </div>
+              )}
+
+              {/* Mishna Citation */}
+              {diffConfig.hasMishnaCitations && (
+                <div className="bg-purple-50 border border-purple-200 text-purple-950 p-2 rounded-xl text-xs font-semibold mb-2.5 flex items-center justify-between gap-2 text-right shadow-xs">
+                  <span className="leading-snug">משנה מנחות פ"ט מ"ח: סמיכה בכל כוחו בשתי ידיו</span>
+                  <button
+                    onClick={() => openMishnaModal('mishna_menachot_semichah')}
+                    className="bg-purple-700 hover:bg-purple-800 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg shrink-0 flex items-center gap-1 shadow-xs transition-all"
+                  >
+                    <BookOpen className="w-3 h-3" />
+                    <span>עיין במשנה</span>
+                  </button>
+                </div>
+              )}
+
+              <div className="space-y-1.5">
                 {semichahQuestion.options.map((opt, optIdx) => {
                   const isSelected = selectedSemichahOption === optIdx;
                   const isSemichahCorrect = selectedSemichahOption === semichahQuestion.correctOption;
@@ -244,14 +267,14 @@ export const Chapter6SacrificeJoy: React.FC<Chapter6SacrificeJoyProps> = ({
                       key={optIdx}
                       disabled={isSemichahCorrect}
                       onClick={() => handleAnswerSemichahQuiz(optIdx)}
-                      className={`w-full p-1.5 rounded-xl text-xs font-bold text-right transition-all border ${
+                      className={`w-full p-2 rounded-xl text-xs sm:text-sm font-semibold text-right transition-all border ${
                         isSemichahCorrect
                           ? isSelected
-                            ? 'bg-emerald-100 border-emerald-600 text-emerald-900 font-black'
-                            : 'bg-white opacity-50 border-gray-300'
+                            ? 'bg-emerald-600 text-white border-emerald-600 font-bold shadow-xs'
+                            : 'bg-white opacity-50 border-slate-200'
                           : isSelected
-                          ? 'bg-rose-100 border-rose-600 text-rose-900 font-bold'
-                          : 'bg-white border-[#D2B48C] hover:bg-[#FFD700] text-[#8B4513]'
+                          ? 'bg-rose-600 text-white border-rose-600 font-bold'
+                          : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700 shadow-xs'
                       }`}
                     >
                       <span>{opt}</span>
@@ -262,12 +285,12 @@ export const Chapter6SacrificeJoy: React.FC<Chapter6SacrificeJoyProps> = ({
 
               {semichahQuizAnswered && (
                 selectedSemichahOption === semichahQuestion.correctOption ? (
-                  <p className="text-[10px] text-emerald-800 font-bold mt-1.5 pt-1 border-t border-[#D2B48C]">
+                  <p className="text-xs text-emerald-800 font-bold mt-2 pt-1.5 border-t border-emerald-200">
                     💡 לפי המשנה במסכת מנחות: "מניח שתי ידיו בין שתי קרניו... וסומך בכל כוחו"!
                   </p>
                 ) : (
-                  <div className="mt-1.5 text-xs font-bold text-rose-800 bg-rose-100 p-2 rounded-xl border border-rose-300 flex items-center gap-1.5">
-                    <X className="w-4 h-4 text-rose-700" />
+                  <div className="mt-2 text-xs font-bold text-rose-800 bg-rose-50 p-2 rounded-xl border border-rose-200 flex items-center gap-1.5">
+                    <X className="w-4 h-4 text-rose-600" />
                     <span>תשובה שגויה! נסה שנית.</span>
                   </div>
                 )
@@ -275,42 +298,63 @@ export const Chapter6SacrificeJoy: React.FC<Chapter6SacrificeJoyProps> = ({
             </div>
           </div>
 
-          <div className="text-xs bg-[#FDF6E3] p-2 rounded-xl border-2 border-[#D2B48C] text-[#8B4513] text-center font-bold">
+          <div className="text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-slate-600 text-center font-bold mt-2">
             סטטוס: {semichahProgress >= 100 && semichahQuizAnswered ? 'הושלם בהצטיינות!' : 'סמוך ידיים וענה על השאלה'}
           </div>
         </div>
 
         {/* TASK 2: SACRIFICIAL SERVICE ORDER CHALLENGE */}
-        <div className="bg-[#FFF9E5] border-4 border-[#D2B48C] rounded-3xl p-4 sm:p-5 shadow-md flex flex-col justify-between text-[#5D4037]">
+        <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between text-slate-800">
           <div>
-            <div className="flex items-center justify-between mb-3 border-b-2 border-[#D2B48C] pb-2">
-              <span className="text-xs font-bold bg-[#8B4513] text-white px-3 py-1 rounded-xl">
+            <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+              <span className="text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1 rounded-xl">
                 משימה 2
               </span>
               {completedTasks.includes('c6_priest_service') && (
-                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1">
+                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200">
                   <CheckCircle2 className="w-4 h-4" /> הושלם!
                 </span>
               )}
             </div>
 
-            <h3 className="text-lg font-bold text-[#8B4513] mb-1 flex items-center gap-2">
-              <Flame className="w-5 h-5 text-[#8B4513]" /> סדר עבודת הקורבן (זבחים)
+            <h3 className="text-lg font-black text-slate-900 mb-2 flex items-center gap-2">
+              <Flame className="w-5 h-5 text-amber-500" /> סדר עבודת הקורבן (זבחים)
             </h3>
 
-            <p className="text-xs text-[#5D4037] font-medium mb-2">
+            <p className="text-xs sm:text-sm text-slate-600 font-medium mb-3 leading-relaxed">
               סדר את 5 שלבי העבודה בסדר ההלכתי המדויק לפי המשנה:
             </p>
 
+            {/* Kid Hint */}
+            {diffConfig.hasVisualHints && (
+              <div className="bg-emerald-50 border border-emerald-200 text-emerald-950 p-2 rounded-xl text-xs font-semibold mb-2.5 text-right shadow-xs">
+                🌱 רמז: הסדר מתחיל בשחיטה, קבלה, הולכה, זריקת הדם ולבסוף הקטרת האימורים!
+              </div>
+            )}
+
+            {/* Mishna Citation */}
+            {diffConfig.hasMishnaCitations && (
+              <div className="bg-purple-50 border border-purple-200 text-purple-950 p-2 rounded-xl text-xs font-semibold mb-2.5 flex items-center justify-between gap-2 text-right shadow-xs">
+                <span className="leading-snug">משנה זבחים פ"ה: סדר עבודות הדם והאימורים</span>
+                <button
+                  onClick={() => openMishnaModal('mishna_zevachim_order')}
+                  className="bg-purple-700 hover:bg-purple-800 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg shrink-0 flex items-center gap-1 shadow-xs transition-all"
+                >
+                  <BookOpen className="w-3 h-3" />
+                  <span>עיין במשנה</span>
+                </button>
+              </div>
+            )}
+
             {/* Selected Sequence View */}
-            <div className="bg-[#FDF6E3] border-2 border-[#8B4513] p-2.5 rounded-2xl mb-3 text-center">
-              <span className="text-[11px] font-bold text-[#8B4513] block mb-1">הסדר שנבחר:</span>
-              <div className="flex flex-wrap justify-center gap-1 min-h-[32px]">
+            <div className="bg-slate-50 border border-slate-200 p-3 rounded-2xl mb-3 text-center">
+              <span className="text-xs font-bold text-slate-700 block mb-1.5">הסדר שנבחר:</span>
+              <div className="flex flex-wrap justify-center gap-1.5 min-h-[32px]">
                 {priestSequence.length === 0 ? (
-                  <span className="text-xs text-gray-400 font-bold">לחץ על השלבים למטה לפי הסדר</span>
+                  <span className="text-xs text-slate-400 font-medium">לחץ על השלבים למטה לפי הסדר</span>
                 ) : (
                   priestSequence.map((step, idx) => (
-                    <span key={idx} className="text-xs bg-[#FFD700] text-[#8B4513] px-2 py-0.5 rounded-xl font-black border border-[#8B4513]">
+                    <span key={idx} className="text-xs bg-white text-slate-800 px-2.5 py-1 rounded-xl font-bold border border-slate-200 shadow-xs">
                       {idx + 1}. {step}
                     </span>
                   ))
@@ -319,7 +363,7 @@ export const Chapter6SacrificeJoy: React.FC<Chapter6SacrificeJoyProps> = ({
             </div>
 
             {/* Option Buttons */}
-            <div className="grid grid-cols-2 gap-1.5 mb-3">
+            <div className="grid grid-cols-2 gap-2 mb-3">
               {SEQUENCE_OPTIONS.map((step) => {
                 const isSelected = priestSequence.includes(step);
                 return (
@@ -327,10 +371,10 @@ export const Chapter6SacrificeJoy: React.FC<Chapter6SacrificeJoyProps> = ({
                     key={step}
                     disabled={isSelected || completedTasks.includes('c6_priest_service')}
                     onClick={() => handleAddStepToSequence(step)}
-                    className={`py-2 px-2 rounded-xl text-xs font-bold border transition-all ${
+                    className={`py-2 px-2.5 rounded-xl text-xs font-bold border transition-all ${
                       isSelected
-                        ? 'bg-amber-100 text-amber-800 border-amber-400 opacity-50'
-                        : 'bg-white border-[#8B4513] hover:bg-[#FFD700] text-[#8B4513]'
+                        ? 'bg-slate-100 text-slate-400 border-slate-200 opacity-60'
+                        : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700 shadow-xs'
                     }`}
                   >
                     + {step}
@@ -342,47 +386,68 @@ export const Chapter6SacrificeJoy: React.FC<Chapter6SacrificeJoyProps> = ({
             {priestSequence.length > 0 && !completedTasks.includes('c6_priest_service') && (
               <button
                 onClick={handleResetSequence}
-                className="w-full py-1.5 bg-rose-100 text-rose-900 border border-rose-400 rounded-xl text-xs font-bold"
+                className="w-full py-2 bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 rounded-xl text-xs font-bold transition-all"
               >
                 נקה ובחר מחדש
               </button>
             )}
           </div>
 
-          <div className="text-xs bg-[#FDF6E3] p-2 rounded-xl border-2 border-[#D2B48C] text-[#8B4513] text-center font-bold">
+          <div className="text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-slate-600 text-center font-bold mt-2">
             סדר העבודה: {completedTasks.includes('c6_priest_service') ? 'שחיטה ➔ קבלה ➔ הולכה ➔ זריקה ➔ הקטרה ✓' : 'סדר את 5 השלבים כהלכה'}
           </div>
         </div>
 
         {/* TASK 3: HOLIDAY CELEBRATION & TRIVIA */}
-        <div className="bg-[#FFF9E5] border-4 border-[#D2B48C] rounded-3xl p-4 sm:p-5 shadow-md flex flex-col justify-between text-[#5D4037]">
+        <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between text-slate-800">
           <div>
-            <div className="flex items-center justify-between mb-3 border-b-2 border-[#D2B48C] pb-2">
-              <span className="text-xs font-bold bg-[#8B4513] text-white px-3 py-1 rounded-xl">
+            <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+              <span className="text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1 rounded-xl">
                 משימה 3
               </span>
               {completedTasks.includes('c6_celebration') && (
-                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1">
+                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200">
                   <CheckCircle2 className="w-4 h-4" /> הושלם!
                 </span>
               )}
             </div>
 
-            <h3 className="text-lg font-bold text-[#8B4513] mb-1 flex items-center gap-2">
-              <HeartHandshake className="w-5 h-5 text-red-600" /> שמחת החג וניסוך המים
+            <h3 className="text-lg font-black text-slate-900 mb-2 flex items-center gap-2">
+              <HeartHandshake className="w-5 h-5 text-rose-600" /> שמחת החג וניסוך המים
             </h3>
 
-            <p className="text-xs text-[#5D4037] font-medium mb-2">
+            <p className="text-xs sm:text-sm text-slate-600 font-medium mb-3 leading-relaxed">
               "מי שלא ראה שמחת בית השואבה - לא ראה שמחה מימיו"!
             </p>
 
             {/* Simchah Quiz Box */}
-            <div className="bg-[#FDF6E3] border-2 border-[#8B4513] p-2.5 rounded-2xl shadow-sm mb-3">
-              <p className="text-xs font-bold text-[#8B4513] mb-1.5 leading-tight">
+            <div className="bg-slate-50 border border-slate-200 p-3.5 rounded-2xl shadow-xs mb-3">
+              <p className="text-xs sm:text-sm font-bold text-slate-900 mb-2 leading-snug">
                 {simchahQuestion.question}
               </p>
 
-              <div className="space-y-1">
+              {/* Kid Hint */}
+              {diffConfig.hasVisualHints && (
+                <div className="bg-emerald-50 border border-emerald-200 text-emerald-950 p-2 rounded-xl text-xs font-semibold mb-2.5 text-right shadow-xs">
+                  🌱 רמז לעולה הצעיר: בחג הסוכות רקדו בלפידי אש בעזרת הנשים בשמחת בית השואבה!
+                </div>
+              )}
+
+              {/* Mishna Citation */}
+              {diffConfig.hasMishnaCitations && (
+                <div className="bg-purple-50 border border-purple-200 text-purple-950 p-2 rounded-xl text-xs font-semibold mb-2.5 flex items-center justify-between gap-2 text-right shadow-xs">
+                  <span className="leading-snug">משנה סוכה פ"ה מ"א-ד: חסידים ואנשי מעשה היו מרקדים בפניהם באבוקות של אור</span>
+                  <button
+                    onClick={() => openMishnaModal('mishna_sukka_shoeva')}
+                    className="bg-purple-700 hover:bg-purple-800 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg shrink-0 flex items-center gap-1 shadow-xs transition-all"
+                  >
+                    <BookOpen className="w-3 h-3" />
+                    <span>עיין במשנה</span>
+                  </button>
+                </div>
+              )}
+
+              <div className="space-y-1.5">
                 {simchahQuestion.options.map((opt, optIdx) => {
                   const isSelected = selectedSimchahOption === optIdx;
                   const isSimchahCorrect = selectedSimchahOption === simchahQuestion.correctOption;
@@ -392,14 +457,14 @@ export const Chapter6SacrificeJoy: React.FC<Chapter6SacrificeJoyProps> = ({
                       key={optIdx}
                       disabled={isSimchahCorrect}
                       onClick={() => handleAnswerSimchahQuiz(optIdx)}
-                      className={`w-full p-1.5 rounded-xl text-xs font-bold text-right transition-all border ${
+                      className={`w-full p-2 rounded-xl text-xs sm:text-sm font-semibold text-right transition-all border ${
                         isSimchahCorrect
                           ? isSelected
-                            ? 'bg-emerald-100 border-emerald-600 text-emerald-900 font-black'
-                            : 'bg-white opacity-50 border-gray-300'
+                            ? 'bg-emerald-600 text-white border-emerald-600 font-bold shadow-xs'
+                            : 'bg-white opacity-50 border-slate-200'
                           : isSelected
-                          ? 'bg-rose-100 border-rose-600 text-rose-900 font-bold'
-                          : 'bg-white border-[#D2B48C] hover:bg-[#FFD700] text-[#8B4513]'
+                          ? 'bg-rose-600 text-white border-rose-600 font-bold'
+                          : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700 shadow-xs'
                       }`}
                     >
                       <span>{opt}</span>
@@ -410,12 +475,12 @@ export const Chapter6SacrificeJoy: React.FC<Chapter6SacrificeJoyProps> = ({
 
               {simchahQuizAnswered && (
                 selectedSimchahOption === simchahQuestion.correctOption ? (
-                  <p className="text-[10px] text-emerald-800 font-bold mt-1.5 pt-1 border-t border-[#D2B48C]">
+                  <p className="text-xs text-emerald-800 font-bold mt-2 pt-1.5 border-t border-emerald-200">
                     💡 נכון מאד! ניסוך המים בחג הסוכות מביא ברכה למים של כל השנה.
                   </p>
                 ) : (
-                  <div className="mt-1.5 text-xs font-bold text-rose-800 bg-rose-100 p-2 rounded-xl border border-rose-300 flex items-center gap-1.5">
-                    <X className="w-4 h-4 text-rose-700" />
+                  <div className="mt-2 text-xs font-bold text-rose-800 bg-rose-50 p-2 rounded-xl border border-rose-200 flex items-center gap-1.5">
+                    <X className="w-4 h-4 text-rose-600" />
                     <span>תשובה שגויה! נסה שנית.</span>
                   </div>
                 )
@@ -426,12 +491,12 @@ export const Chapter6SacrificeJoy: React.FC<Chapter6SacrificeJoyProps> = ({
           <button
             disabled={celebrationStarted || !simchahQuizAnswered}
             onClick={handleStartCelebration}
-            className={`w-full py-2.5 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 shadow-lg ${
+            className={`w-full py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-xs active:scale-98 ${
               celebrationStarted
-                ? 'bg-emerald-100 text-emerald-900 border-2 border-emerald-600'
+                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold'
                 : simchahQuizAnswered
-                ? 'bg-[#FF4444] hover:bg-red-600 text-white border-b-4 border-red-800 active:translate-y-0.5 animate-bounce'
-                : 'bg-gray-200 text-gray-500 border-2 border-gray-300 cursor-not-allowed'
+                ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm shadow-blue-200 animate-bounce'
+                : 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
             }`}
           >
             <Award className="w-4 h-4" />

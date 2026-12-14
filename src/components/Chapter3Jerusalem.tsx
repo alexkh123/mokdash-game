@@ -9,11 +9,13 @@ import {
   Sparkles, 
   RotateCcw, 
   Check, 
-  X
+  X,
+  BookOpen
 } from 'lucide-react';
 import { soundManager } from '../utils/audio';
 import { OptionalBonusQuiz, BonusQuestion } from './OptionalBonusQuiz';
 import { useLanguage } from '../context/LanguageContext';
+import { useDifficulty } from '../context/DifficultyContext';
 import { getChapterContent } from '../data/localizedChapterContent';
 
 const CHAPTER_3_BONUS_QUESTIONS: BonusQuestion[] = [
@@ -151,6 +153,7 @@ export const Chapter3Jerusalem: React.FC<Chapter3JerusalemProps> = ({
   completedTasks,
 }) => {
   const { language, t } = useLanguage();
+  const { difficulty, config: diffConfig, openMishnaModal } = useDifficulty();
   const chapterContent = getChapterContent(language);
   // Market State
   const [marketTab, setMarketTab] = useState<'shop' | 'matching'>('shop');
@@ -394,53 +397,53 @@ export const Chapter3Jerusalem: React.FC<Chapter3JerusalemProps> = ({
   return (
     <div className="space-y-6">
       {/* Intro Banner */}
-      <div className="bg-[#FFD700] p-4 sm:p-5 rounded-3xl border-4 border-[#8B4513] shadow-md text-[#8B4513]">
-        <h2 className="text-xl sm:text-2xl font-black font-heading mb-1">
+      <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm text-slate-800">
+        <h2 className="text-xl sm:text-2xl font-black font-heading mb-1 text-slate-900">
           {chapterContent.c3.title}
         </h2>
-        <p className="text-xs sm:text-sm font-bold leading-relaxed">
+        <p className="text-sm sm:text-base font-medium text-slate-600 leading-relaxed">
           {chapterContent.c3.subTitle}
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* TASK 1: MARKET & PAIR MATCHING MINI-GAME */}
-        <div className="bg-[#FFF9E5] border-4 border-[#D2B48C] rounded-3xl p-4 sm:p-5 shadow-md flex flex-col justify-between text-[#5D4037] lg:col-span-1">
+        <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between text-slate-800 lg:col-span-1">
           <div>
-            <div className="flex items-center justify-between mb-3 border-b-2 border-[#D2B48C] pb-2">
-              <span className="text-xs font-bold bg-[#8B4513] text-white px-3 py-1 rounded-xl">
+            <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+              <span className="text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1 rounded-xl">
                 משימה 1
               </span>
               {completedTasks.includes('c3_market') && (
-                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1">
+                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200">
                   <CheckCircle2 className="w-4 h-4" /> הושלם!
                 </span>
               )}
             </div>
 
-            <h3 className="text-lg font-bold text-[#8B4513] mb-1 flex items-center gap-2">
-              <ShoppingBag className="w-5 h-5 text-[#8B4513]" /> שוק הקורבנות והתאמת צמדים
+            <h3 className="text-lg font-black text-slate-900 mb-3 flex items-center gap-2">
+              <ShoppingBag className="w-5 h-5 text-blue-600" /> שוק הקורבנות והתאמת צמדים
             </h3>
 
             {/* Mode Selector Tabs */}
-            <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#FDF6E3] border-2 border-[#8B4513] rounded-2xl mb-3">
+            <div className="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 border border-slate-200 rounded-2xl mb-4">
               <button
                 onClick={() => setMarketTab('shop')}
-                className={`py-1.5 text-xs font-bold rounded-xl transition-all ${
+                className={`py-2 text-xs font-bold rounded-xl transition-all ${
                   marketTab === 'shop'
-                    ? 'bg-[#8B4513] text-white shadow'
-                    : 'text-[#8B4513] hover:bg-[#FFF9E5]'
+                    ? 'bg-white text-slate-900 shadow-xs border border-slate-200/60'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 🏪 חנות השוק
               </button>
               <button
                 onClick={() => setMarketTab('matching')}
-                className={`py-1.5 text-xs font-bold rounded-xl transition-all ${
+                className={`py-2 text-xs font-bold rounded-xl transition-all ${
                   marketTab === 'matching'
-                    ? 'bg-[#8B4513] text-white shadow'
-                    : 'text-[#8B4513] hover:bg-[#FFF9E5]'
+                    ? 'bg-white text-slate-900 shadow-xs border border-slate-200/60'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 🎮 התאמת צמדים
@@ -450,31 +453,54 @@ export const Chapter3Jerusalem: React.FC<Chapter3JerusalemProps> = ({
             {/* TAB 1: SHOP BUYING */}
             {marketTab === 'shop' && (
               <div className="space-y-2.5 mb-4 animate-fadeIn">
-                <p className="text-xs text-[#5D4037] font-medium mb-2">
+                <p className="text-xs sm:text-sm text-slate-600 font-medium mb-2 leading-relaxed">
                   רכוש שה תמים וכד שמן זית זך בכספי מעשר שני:
                 </p>
+
+                {/* Kid Hint */}
+                {diffConfig.hasVisualHints && (
+                  <div className="bg-emerald-50 border border-emerald-200 text-emerald-950 p-2 rounded-xl text-xs font-semibold mb-2.5 text-right shadow-xs">
+                    🌱 רמז: מעשר שני מותר להוציא רק על מאכל, משקה ושמן בירושלים!
+                  </div>
+                )}
+
+                {/* Mishna Citation */}
+                {diffConfig.hasMishnaCitations && (
+                  <div className="bg-purple-50 border border-purple-200 text-purple-950 p-2 rounded-xl text-xs font-semibold mb-2.5 flex items-center justify-between gap-2 text-right shadow-xs">
+                    <span className="leading-snug">משנה מעשר שני פ"ב מ"א: מעשר שני ניתן לאכילה ולשתייה ולסיכה</span>
+                    <button
+                      onClick={() => openMishnaModal('mishna_maaser_sheni_food')}
+                      className="bg-purple-700 hover:bg-purple-800 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg shrink-0 flex items-center gap-1 shadow-xs transition-all"
+                    >
+                      <BookOpen className="w-3 h-3" />
+                      <span>עיין במשנה</span>
+                    </button>
+                  </div>
+                )}
 
                 <button
                   disabled={boughtSheep || coins < 20}
                   onClick={() => handleBuyItem('sheep', 20)}
-                  className={`w-full p-3 rounded-2xl border-2 text-right transition-all flex items-center justify-between ${
+                  className={`w-full p-3 rounded-2xl border text-right transition-all flex items-center justify-between ${
                     boughtSheep
-                      ? 'bg-amber-100/50 border-[#D2B48C] opacity-75'
-                      : 'bg-[#FDF6E3] hover:bg-[#FFD700] border-[#8B4513] shadow-sm active:translate-y-0.5'
+                      ? 'bg-emerald-50/70 border-emerald-300'
+                      : 'bg-slate-50 hover:bg-slate-100 border-slate-200 shadow-xs active:scale-98'
                   }`}
                 >
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-3">
                     <span className="text-3xl">🐑</span>
                     <div>
-                      <span className="text-xs font-bold text-[#8B4513] block">שה רך ושלם (20 מטבעות)</span>
-                      <span className="text-[10px] text-[#5D4037] font-medium">כשר להקרבת שלמים ועולה</span>
+                      <span className="text-xs sm:text-sm font-bold text-slate-900 block">שה רך ושלם (20 מטבעות)</span>
+                      <span className="text-[11px] text-slate-500 font-medium">כשר להקרבת שלמים ועולה</span>
                     </div>
                   </div>
                   {boughtSheep ? (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                    <span className="text-xs text-emerald-700 font-bold flex items-center gap-1 bg-emerald-100 px-2.5 py-1 rounded-lg border border-emerald-300">
+                      <CheckCircle2 className="w-4 h-4" /> נרכש!
+                    </span>
                   ) : (
-                    <span className="text-[10px] bg-[#8B4513] text-white px-2.5 py-1 rounded-xl font-bold flex items-center gap-1">
-                      <Coins className="w-3 h-3 text-amber-300" /> קנה (20)
+                    <span className="text-xs bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-xl font-bold flex items-center gap-1 shadow-xs">
+                      <Coins className="w-3.5 h-3.5 text-amber-300" /> קנה (20)
                     </span>
                   )}
                 </button>
@@ -482,24 +508,26 @@ export const Chapter3Jerusalem: React.FC<Chapter3JerusalemProps> = ({
                 <button
                   disabled={boughtOil || coins < 10}
                   onClick={() => handleBuyItem('oil', 10)}
-                  className={`w-full p-3 rounded-2xl border-2 text-right transition-all flex items-center justify-between ${
+                  className={`w-full p-3 rounded-2xl border text-right transition-all flex items-center justify-between ${
                     boughtOil
-                      ? 'bg-amber-100/50 border-[#D2B48C] opacity-75'
-                      : 'bg-[#FDF6E3] hover:bg-[#FFD700] border-[#8B4513] shadow-sm active:translate-y-0.5'
+                      ? 'bg-emerald-50/70 border-emerald-300'
+                      : 'bg-slate-50 hover:bg-slate-100 border-slate-200 shadow-xs active:scale-98'
                   }`}
                 >
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-3">
                     <span className="text-3xl">🫖</span>
                     <div>
-                      <span className="text-xs font-bold text-[#8B4513] block">כד שמן זית זך (10 מטבעות)</span>
-                      <span className="text-[10px] text-[#5D4037] font-medium">למנחות ולמנורת המקדש</span>
+                      <span className="text-xs sm:text-sm font-bold text-slate-900 block">כד שמן זית זך (10 מטבעות)</span>
+                      <span className="text-[11px] text-slate-500 font-medium">למנחות ולמנורת המקדש</span>
                     </div>
                   </div>
                   {boughtOil ? (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                    <span className="text-xs text-emerald-700 font-bold flex items-center gap-1 bg-emerald-100 px-2.5 py-1 rounded-lg border border-emerald-300">
+                      <CheckCircle2 className="w-4 h-4" /> נרכש!
+                    </span>
                   ) : (
-                    <span className="text-[10px] bg-[#8B4513] text-white px-2.5 py-1 rounded-xl font-bold flex items-center gap-1">
-                      <Coins className="w-3 h-3 text-amber-300" /> קנה (10)
+                    <span className="text-xs bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-xl font-bold flex items-center gap-1 shadow-xs">
+                      <Coins className="w-3.5 h-3.5 text-amber-300" /> קנה (10)
                     </span>
                   )}
                 </button>
@@ -508,33 +536,33 @@ export const Chapter3Jerusalem: React.FC<Chapter3JerusalemProps> = ({
 
             {/* TAB 2: PAIR MATCHING MINI-GAME */}
             {marketTab === 'matching' && (
-              <div className="space-y-2 mb-4 animate-fadeIn">
-                <div className="flex items-center justify-between text-xs font-bold text-[#8B4513]">
+              <div className="space-y-2.5 mb-4 animate-fadeIn">
+                <div className="flex items-center justify-between text-xs font-bold text-slate-700">
                   <span>התאם צמדי קורבנות תמימים:</span>
                   <button
                     onClick={initializeCards}
-                    className="flex items-center gap-1 text-[10px] bg-[#8B4513] text-white px-2 py-0.5 rounded-lg hover:bg-[#5D4037]"
+                    className="flex items-center gap-1 text-[11px] bg-slate-800 text-white px-2.5 py-1 rounded-lg hover:bg-slate-700 font-semibold"
                   >
                     <RotateCcw className="w-3 h-3" /> מחדש
                   </button>
                 </div>
 
-                <div className="grid grid-cols-4 gap-2 bg-[#FDF6E3] p-2 rounded-2xl border-2 border-[#8B4513]">
+                <div className="grid grid-cols-4 gap-2 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
                   {cards.map((card, idx) => (
                     <button
                       key={card.id}
                       onClick={() => handleCardClick(idx)}
                       disabled={card.isMatched}
-                      className={`h-16 rounded-xl border-2 font-black text-xl flex flex-col items-center justify-center transition-all shadow-sm ${
+                      className={`h-16 rounded-xl border font-black text-xl flex flex-col items-center justify-center transition-all shadow-xs ${
                         card.isFlipped || card.isMatched
-                          ? 'bg-[#FFD700] border-[#8B4513] scale-100 rotate-0'
-                          : 'bg-[#FFF9E5] border-[#D2B48C] hover:border-[#8B4513] text-[#8B4513]'
+                          ? 'bg-blue-50 border-blue-300 text-slate-900 scale-100'
+                          : 'bg-white border-slate-200 hover:bg-slate-100 text-slate-700'
                       }`}
                     >
                       {card.isFlipped || card.isMatched ? (
                         <>
                           <span>{card.icon}</span>
-                          <span className="text-[8px] leading-none mt-0.5 text-[#8B4513] font-bold">
+                          <span className="text-[9px] leading-none mt-1 text-slate-800 font-bold">
                             {card.name}
                           </span>
                         </>
@@ -546,7 +574,7 @@ export const Chapter3Jerusalem: React.FC<Chapter3JerusalemProps> = ({
                 </div>
 
                 {matchedPairsCount === 4 && (
-                  <div className="bg-emerald-100 border-2 border-emerald-600 p-2.5 rounded-2xl text-center text-xs font-bold text-emerald-900 animate-bounce">
+                  <div className="bg-emerald-50 border border-emerald-300 p-2.5 rounded-2xl text-center text-xs font-bold text-emerald-900 animate-bounce">
                     🎉 ניצחון! התאמת את כל צמדי הקורבנות וזכית בפרס מטבעות!
                   </div>
                 )}
@@ -554,52 +582,73 @@ export const Chapter3Jerusalem: React.FC<Chapter3JerusalemProps> = ({
             )}
           </div>
 
-          <div className="text-xs bg-[#FDF6E3] p-2.5 rounded-xl border-2 border-[#D2B48C] text-[#8B4513] text-center font-bold">
+          <div className="text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-slate-700 text-center font-bold">
             יתרת מעשר שני: {coins} מטבעות 💰
           </div>
         </div>
 
         {/* TASK 2: SPOT THE BLEMISH CHALLENGE */}
-        <div className="bg-[#FFF9E5] border-4 border-[#D2B48C] rounded-3xl p-4 sm:p-5 shadow-md flex flex-col justify-between text-[#5D4037] lg:col-span-1">
+        <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between text-slate-800 lg:col-span-1">
           <div>
-            <div className="flex items-center justify-between mb-3 border-b-2 border-[#D2B48C] pb-2">
-              <span className="text-xs font-bold bg-[#8B4513] text-white px-3 py-1 rounded-xl">
+            <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+              <span className="text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1 rounded-xl">
                 משימה 2
               </span>
               {completedTasks.includes('c3_inspection') && (
-                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1">
+                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200">
                   <CheckCircle2 className="w-4 h-4" /> הושלם!
                 </span>
               )}
             </div>
 
-            <h3 className="text-lg font-bold text-[#8B4513] mb-1 flex items-center gap-2">
-              <Search className="w-5 h-5 text-[#8B4513]" /> אתגר "זיהוי וגילוי מומים"
+            <h3 className="text-lg font-black text-slate-900 mb-2 flex items-center gap-2">
+              <Search className="w-5 h-5 text-blue-600" /> אתגר "זיהוי וגילוי מומים"
             </h3>
 
-            <p className="text-xs text-[#5D4037] font-medium mb-3">
+            <p className="text-xs sm:text-sm text-slate-600 font-medium mb-3 leading-relaxed">
               בדוק בזכוכית מגדלת את 3 הבהמות בשוק. גלה מומים באוזניים ובעיניים, וזהה את ה"שה התמים"!
             </p>
 
+            {/* Kid Hint */}
+            {diffConfig.hasVisualHints && (
+              <div className="bg-emerald-50 border border-emerald-200 text-emerald-950 p-2 rounded-xl text-xs font-semibold mb-2.5 text-right shadow-xs">
+                🌱 רמז: בדוק היטב את תנוך האוזן ואת אישון העין של כל כבש או גדי!
+              </div>
+            )}
+
+            {/* Mishna Citation */}
+            {diffConfig.hasMishnaCitations && (
+              <div className="bg-purple-50 border border-purple-200 text-purple-950 p-2 rounded-xl text-xs font-semibold mb-2.5 flex items-center justify-between gap-2 text-right shadow-xs">
+                <span className="leading-snug">משנה בכורות פ"ו מ"א: על אלו מומין שוחטין את הבכור</span>
+                <button
+                  onClick={() => openMishnaModal('mishna_bechorot_blemish')}
+                  className="bg-purple-700 hover:bg-purple-800 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg shrink-0 flex items-center gap-1 shadow-xs transition-all"
+                >
+                  <BookOpen className="w-3 h-3" />
+                  <span>עיין במשנה</span>
+                </button>
+              </div>
+            )}
+
             {/* Animal Selection Selector */}
-            <div className="grid grid-cols-3 gap-1.5 mb-3">
+            <div className="grid grid-cols-3 gap-2 mb-3">
               {animals.map((a) => (
                 <button
                   key={a.id}
                   onClick={() => setSelectedAnimalId(a.id)}
-                  className={`p-2 rounded-2xl border-2 text-center transition-all flex flex-col items-center ${
+                  className={`p-2.5 rounded-2xl border text-center transition-all flex flex-col items-center shadow-xs ${
                     selectedAnimalId === a.id
-                      ? 'bg-[#FFD700] border-[#8B4513] shadow-md scale-105'
-                      : 'bg-[#FDF6E3] border-[#D2B48C] hover:bg-[#FFF9E5]'
+                      ? 'bg-blue-50 border-blue-500 scale-102 shadow-sm'
+                      : 'bg-slate-50 border-slate-200 hover:bg-slate-100'
                   }`}
                 >
                   <span className="text-2xl">{a.icon}</span>
-                  <span className="text-[10px] font-bold text-[#8B4513] truncate w-full">
+                  <span className="text-[11px] font-bold text-slate-800 truncate w-full mt-1">
                     {a.name.split('-')[0]}
                   </span>
                   {a.verdict && (
                     <span
-                      className={`text-[9px] font-black mt-0.5 px-1.5 rounded-full ${
+                      className={`text-[10px] font-bold mt-1 px-2 py-0.5 rounded-full ${
                         a.verdict === 'pure'
                           ? 'bg-emerald-600 text-white'
                           : 'bg-rose-600 text-white'
@@ -613,34 +662,34 @@ export const Chapter3Jerusalem: React.FC<Chapter3JerusalemProps> = ({
             </div>
 
             {/* Active Animal Magnifier Box */}
-            <div className="bg-[#FDF6E3] border-2 border-[#8B4513] rounded-2xl p-3 text-center mb-3 relative flex flex-col items-center min-h-[160px]">
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center mb-3 relative flex flex-col items-center min-h-[160px] shadow-xs">
               <div className="flex items-center justify-between w-full mb-1">
-                <span className="text-xs font-bold text-[#8B4513]">
+                <span className="text-xs font-bold text-slate-800">
                   {currentSelectedAnimal.name}
                 </span>
-                <span className="text-[10px] text-[#5D4037]">
+                <span className="text-[11px] text-slate-500 font-medium">
                   🔍 זכוכית מגדלת פעילה
                 </span>
               </div>
 
               {/* Large Animal Graphic */}
-              <div className="text-5xl my-2 animate-pulse relative">
+              <div className="text-5xl my-2 relative">
                 {currentSelectedAnimal.icon}
                 <div className="absolute -top-2 -right-2 text-xl animate-spin">🔍</div>
               </div>
 
-              <p className="text-[11px] text-[#5D4037] font-bold mb-3">
+              <p className="text-xs text-slate-600 font-bold mb-3">
                 לחץ על האיברים לבדיקה מדוקדקת:
               </p>
 
               {/* Inspection Hotspots */}
-              <div className="grid grid-cols-3 gap-1.5 w-full">
+              <div className="grid grid-cols-3 gap-2 w-full">
                 <button
                   onClick={() => handleInspectBodyPart('ears')}
-                  className={`py-1.5 px-2 rounded-xl text-[10px] font-bold border-2 transition-all flex items-center justify-center gap-1 ${
+                  className={`py-2 px-2 rounded-xl text-xs font-bold border transition-all flex items-center justify-center gap-1 shadow-xs ${
                     currentSelectedAnimal.inspectedParts.ears
-                      ? 'bg-amber-200 border-[#8B4513] text-[#8B4513]'
-                      : 'bg-[#FFF9E5] border-[#D2B48C] text-[#8B4513] hover:bg-[#FFD700]'
+                      ? 'bg-blue-100 border-blue-400 text-blue-900'
+                      : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'
                   }`}
                 >
                   <span>👂</span>
@@ -650,10 +699,10 @@ export const Chapter3Jerusalem: React.FC<Chapter3JerusalemProps> = ({
 
                 <button
                   onClick={() => handleInspectBodyPart('eyes')}
-                  className={`py-1.5 px-2 rounded-xl text-[10px] font-bold border-2 transition-all flex items-center justify-center gap-1 ${
+                  className={`py-2 px-2 rounded-xl text-xs font-bold border transition-all flex items-center justify-center gap-1 shadow-xs ${
                     currentSelectedAnimal.inspectedParts.eyes
-                      ? 'bg-amber-200 border-[#8B4513] text-[#8B4513]'
-                      : 'bg-[#FFF9E5] border-[#D2B48C] text-[#8B4513] hover:bg-[#FFD700]'
+                      ? 'bg-blue-100 border-blue-400 text-blue-900'
+                      : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'
                   }`}
                 >
                   <span>👁️</span>
@@ -663,10 +712,10 @@ export const Chapter3Jerusalem: React.FC<Chapter3JerusalemProps> = ({
 
                 <button
                   onClick={() => handleInspectBodyPart('legs')}
-                  className={`py-1.5 px-2 rounded-xl text-[10px] font-bold border-2 transition-all flex items-center justify-center gap-1 ${
+                  className={`py-2 px-2 rounded-xl text-xs font-bold border transition-all flex items-center justify-center gap-1 shadow-xs ${
                     currentSelectedAnimal.inspectedParts.legs
-                      ? 'bg-amber-200 border-[#8B4513] text-[#8B4513]'
-                      : 'bg-[#FFF9E5] border-[#D2B48C] text-[#8B4513] hover:bg-[#FFD700]'
+                      ? 'bg-blue-100 border-blue-400 text-blue-900'
+                      : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'
                   }`}
                 >
                   <span>🦵</span>
@@ -680,10 +729,10 @@ export const Chapter3Jerusalem: React.FC<Chapter3JerusalemProps> = ({
             <div className="grid grid-cols-2 gap-2 mb-2">
               <button
                 onClick={() => handleSetVerdict('blemished')}
-                className={`py-2 px-3 rounded-2xl font-black text-xs flex items-center justify-center gap-1 border-2 transition-all ${
+                className={`py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1 border transition-all shadow-xs ${
                   currentSelectedAnimal.verdict === 'blemished'
-                    ? 'bg-rose-600 text-white border-rose-800'
-                    : 'bg-rose-100 hover:bg-rose-200 text-rose-800 border-rose-300'
+                    ? 'bg-rose-600 text-white border-rose-600'
+                    : 'bg-rose-50 hover:bg-rose-100 text-rose-700 border-rose-200'
                 }`}
               >
                 <X className="w-4 h-4" />
@@ -692,10 +741,10 @@ export const Chapter3Jerusalem: React.FC<Chapter3JerusalemProps> = ({
 
               <button
                 onClick={() => handleSetVerdict('pure')}
-                className={`py-2 px-3 rounded-2xl font-black text-xs flex items-center justify-center gap-1 border-2 transition-all ${
+                className={`py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1 border transition-all shadow-xs ${
                   currentSelectedAnimal.verdict === 'pure'
-                    ? 'bg-emerald-600 text-white border-emerald-800'
-                    : 'bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border-emerald-300'
+                    ? 'bg-emerald-600 text-white border-emerald-600'
+                    : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200'
                 }`}
               >
                 <Check className="w-4 h-4" />
@@ -704,52 +753,73 @@ export const Chapter3Jerusalem: React.FC<Chapter3JerusalemProps> = ({
             </div>
           </div>
 
-          <div className="text-xs bg-[#FDF6E3] p-2 rounded-xl border-2 border-[#D2B48C] text-[#8B4513] text-center font-bold">
+          <div className="text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-slate-600 text-center font-bold mt-2">
             החלטות: {animals.filter((a) => a.verdict !== undefined).length} / 3 בהמות נבדקו
           </div>
         </div>
 
         {/* TASK 3: MIKVEH IMMERSION */}
-        <div className="bg-[#FFF9E5] border-4 border-[#D2B48C] rounded-3xl p-4 sm:p-5 shadow-md flex flex-col justify-between text-[#5D4037] lg:col-span-1">
+        <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between text-slate-800 lg:col-span-1">
           <div>
-            <div className="flex items-center justify-between mb-3 border-b-2 border-[#D2B48C] pb-2">
-              <span className="text-xs font-bold bg-[#8B4513] text-white px-3 py-1 rounded-xl">
+            <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+              <span className="text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1 rounded-xl">
                 משימה 3
               </span>
               {completedTasks.includes('c3_mikveh') && (
-                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1">
+                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200">
                   <CheckCircle2 className="w-4 h-4" /> הושלם!
                 </span>
               )}
             </div>
 
-            <h3 className="text-lg font-bold text-[#8B4513] mb-1 flex items-center gap-2">
-              <Waves className="w-5 h-5 text-[#8B4513]" /> טבילה במקווה המים
+            <h3 className="text-lg font-black text-slate-900 mb-2 flex items-center gap-2">
+              <Waves className="w-5 h-5 text-blue-600" /> טבילה במקווה המים
             </h3>
 
-            <p className="text-xs text-[#5D4037] font-medium mb-3">
+            <p className="text-xs sm:text-sm text-slate-600 font-medium mb-3 leading-relaxed">
               רד במדרגות האבן ולחץ על כפתור הטבילה כדי להיטהר 3 פעמים במי מקווה חיים לפני העלייה להר הבית:
             </p>
 
-            <div className="bg-[#FDF6E3] border-2 border-[#8B4513] rounded-2xl p-4 text-center mb-4 flex flex-col items-center relative overflow-hidden">
+            {/* Kid Hint */}
+            {diffConfig.hasVisualHints && (
+              <div className="bg-emerald-50 border border-emerald-200 text-emerald-950 p-2 rounded-xl text-xs font-semibold mb-2.5 text-right shadow-xs">
+                🌱 רמז: במקווה טהרה נדרשים מים חיים או מי גשמים בשיעור ארבעים סאה ללא מים שאובים!
+              </div>
+            )}
+
+            {/* Mishna Citation */}
+            {diffConfig.hasMishnaCitations && (
+              <div className="bg-purple-50 border border-purple-200 text-purple-950 p-2 rounded-xl text-xs font-semibold mb-2.5 flex items-center justify-between gap-2 text-right shadow-xs">
+                <span className="leading-snug">משנה מקוואות פ"א: מעלות המקוואות ושיעור מ' סאה</span>
+                <button
+                  onClick={() => openMishnaModal('mishna_mikvaot_levels')}
+                  className="bg-purple-700 hover:bg-purple-800 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg shrink-0 flex items-center gap-1 shadow-xs transition-all"
+                >
+                  <BookOpen className="w-3 h-3" />
+                  <span>עיין במשנה</span>
+                </button>
+              </div>
+            )}
+
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center mb-4 flex flex-col items-center relative overflow-hidden shadow-xs">
               <div className="text-5xl mb-2 animate-bounce">
                 {immersionsCount === 0 ? '🚶‍♂️' : immersionsCount === 3 ? '✨🧘‍♂️✨' : '🌊'}
               </div>
-              <span className="text-xs font-bold text-[#8B4513] relative z-10">
+              <span className="text-xs font-bold text-slate-800 relative z-10">
                 {immersionsCount === 0
                   ? 'עומד בגרם המדרגות למקווה'
                   : immersionsCount === 3
                   ? 'טהור וזך בלב ובגוף לבגדי לבן!'
                   : `טבילה ${immersionsCount} מתוך 3 במים חיים`}
               </span>
-              <div className="flex gap-1.5 mt-3">
+              <div className="flex gap-2 mt-3">
                 {[1, 2, 3].map((step) => (
                   <div
                     key={step}
-                    className={`w-8 h-3 rounded-full border-2 transition-all ${
+                    className={`w-8 h-3 rounded-full border transition-all ${
                       step <= immersionsCount
-                        ? 'bg-sky-400 border-sky-700 shadow'
-                        : 'bg-white border-[#D2B48C]'
+                        ? 'bg-blue-600 border-blue-600 shadow-xs'
+                        : 'bg-white border-slate-300'
                     }`}
                   />
                 ))}
@@ -760,10 +830,10 @@ export const Chapter3Jerusalem: React.FC<Chapter3JerusalemProps> = ({
           <button
             disabled={immersionsCount >= 3}
             onClick={handleImmerseInMikveh}
-            className={`w-full py-2.5 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 shadow-md ${
+            className={`w-full py-3 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-xs active:scale-98 ${
               immersionsCount >= 3
-                ? 'bg-emerald-100 text-emerald-900 border-2 border-emerald-600'
-                : 'bg-[#FFD700] hover:bg-yellow-300 text-[#8B4513] border-b-4 border-amber-800 active:translate-y-0.5'
+                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold'
+                : 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm shadow-blue-200'
             }`}
           >
             <Sparkles className="w-4 h-4" />
@@ -775,20 +845,20 @@ export const Chapter3Jerusalem: React.FC<Chapter3JerusalemProps> = ({
 
       {/* Blemish Inspection Outcome Modal */}
       {activeBlemishModal && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-[#FFF9E5] border-4 border-[#8B4513] rounded-3xl max-w-md w-full p-5 text-center shadow-2xl relative">
+        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-fadeIn">
+          <div className="bg-white border border-slate-200 rounded-3xl max-w-md w-full p-6 text-center shadow-xl relative">
             <div className="text-4xl mb-2">
               {activeBlemishModal.isBlemished ? '🚨' : '✨'}
             </div>
-            <h4 className="text-xl font-black text-[#8B4513] font-heading mb-2">
+            <h4 className="text-xl font-black text-slate-900 font-heading mb-2">
               {activeBlemishModal.title}
             </h4>
-            <p className="text-xs text-[#5D4037] font-bold leading-relaxed mb-5">
+            <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed mb-6">
               {activeBlemishModal.desc}
             </p>
             <button
               onClick={() => setActiveBlemishModal(null)}
-              className="w-full py-2.5 bg-[#8B4513] hover:bg-[#5D4037] text-white font-black text-xs rounded-2xl border-b-4 border-black"
+              className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl shadow-xs transition-all active:scale-98"
             >
               הבנתי, המשך בדיקה!
             </button>
@@ -805,10 +875,10 @@ export const Chapter3Jerusalem: React.FC<Chapter3JerusalemProps> = ({
       />
 
       {/* Chapter Progress & Navigation */}
-      <div className="flex items-center justify-between bg-[#FFF9E5] border-4 border-[#D2B48C] p-4 rounded-3xl shadow-md text-[#8B4513]">
+      <div className="flex items-center justify-between bg-white border border-slate-200 p-5 sm:p-6 rounded-3xl shadow-sm text-slate-800">
         <div>
-          <span className="text-xs text-[#8B4513]/80 font-bold block">{t('progressInChapter', 'התקדמות בפרק ג\'')}</span>
-          <span className="text-sm font-black text-[#8B4513]">
+          <span className="text-xs text-slate-500 font-bold block">{t('progressInChapter', 'התקדמות בפרק ג\'')}</span>
+          <span className="text-base sm:text-lg font-black text-slate-900">
             {completedTasks.filter((task) => task.startsWith('c3_')).length} / 3 {t('tasksCompleted', 'משימות הושלמו')}
           </span>
         </div>
@@ -819,10 +889,10 @@ export const Chapter3Jerusalem: React.FC<Chapter3JerusalemProps> = ({
             soundManager.playSuccess();
             onNextChapter();
           }}
-          className={`px-6 py-3 rounded-2xl font-black text-sm flex items-center gap-2 shadow-lg transition-all ${
+          className={`px-6 py-3 rounded-2xl font-bold text-sm flex items-center gap-2 shadow-xs transition-all active:scale-98 ${
             canProgress
-              ? 'bg-[#FF4444] hover:bg-red-600 text-white border-b-4 border-red-800 active:translate-y-0.5 animate-bounce'
-              : 'bg-gray-200 text-gray-500 border-2 border-gray-300 cursor-not-allowed'
+              ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm shadow-blue-200'
+              : 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
           }`}
         >
           <span>{t('nextChapterBtn', 'עלה להר הבית!')}</span>

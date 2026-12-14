@@ -1,8 +1,9 @@
 import React, { useState, useMemo } from 'react';
-import { Coins, CheckCircle2, ArrowLeft, Scroll, Sparkles, Calculator, HelpCircle, Check, X } from 'lucide-react';
+import { Coins, CheckCircle2, ArrowLeft, Scroll, Sparkles, Calculator, HelpCircle, Check, X, BookOpen, Crown } from 'lucide-react';
 import { soundManager } from '../utils/audio';
 import { OptionalBonusQuiz, BonusQuestion } from './OptionalBonusQuiz';
 import { useLanguage } from '../context/LanguageContext';
+import { useDifficulty } from '../context/DifficultyContext';
 import { getChapterContent } from '../data/localizedChapterContent';
 import { getChapter1Questions } from '../data/localizedQuestions';
 import { shuffleQuestion } from '../utils/shuffle';
@@ -69,6 +70,7 @@ export const Chapter1Home: React.FC<Chapter1HomeProps> = ({
   completedTasks,
 }) => {
   const { language, t } = useLanguage();
+  const { difficulty, config: diffConfig, openMishnaModal } = useDifficulty();
   const chapterContent = getChapterContent(language);
   const localizedQ = useMemo(() => getChapter1Questions(language), [language]);
 
@@ -195,11 +197,11 @@ export const Chapter1Home: React.FC<Chapter1HomeProps> = ({
   return (
     <div className="space-y-6">
       {/* Intro Banner */}
-      <div className="bg-[#FFD700] p-5 sm:p-6 rounded-3xl border-4 border-[#8B4513] shadow-[0_6px_0_#8B4513] text-[#8B4513]">
-        <h2 className="text-2xl sm:text-3xl font-black font-heading mb-1.5">
+      <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm text-slate-800">
+        <h2 className="text-xl sm:text-2xl font-black font-heading mb-1 text-slate-900">
           {chapterContent.c1.title}
         </h2>
-        <p className="text-sm sm:text-base md:text-lg font-bold leading-relaxed">
+        <p className="text-sm sm:text-base font-medium text-slate-600 leading-relaxed">
           {chapterContent.c1.subTitle}
         </p>
       </div>
@@ -207,36 +209,59 @@ export const Chapter1Home: React.FC<Chapter1HomeProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* TASK 1: MA'ASER SHENI MATH CALCULATION */}
-        <div className="bg-[#FFF9E5] border-4 border-[#D2B48C] rounded-3xl p-5 sm:p-6 shadow-[0_6px_0_#D2B48C] flex flex-col justify-between text-[#5D4037]">
+        <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between text-slate-800">
           <div>
-            <div className="flex items-center justify-between mb-4 border-b-2 border-[#D2B48C] pb-3">
-              <span className="text-sm font-black bg-[#8B4513] text-white px-3.5 py-1 rounded-2xl shadow-sm">
+            <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+              <span className="text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1 rounded-xl">
                 {t('mission', 'משימה')} 1
               </span>
               {completedTasks.includes('c1_harvest') && (
-                <span className="text-sm text-emerald-700 font-extrabold flex items-center gap-1 bg-emerald-100 px-3 py-1 rounded-2xl border border-emerald-400">
-                  <CheckCircle2 className="w-5 h-5" /> {t('taskCompleted', 'הושלם!')}
+                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200">
+                  <CheckCircle2 className="w-4 h-4" /> {t('taskCompleted', 'הושלם!')}
                 </span>
               )}
             </div>
 
-            <h3 className="text-xl font-black text-[#8B4513] mb-2 flex items-center gap-2">
-              <Calculator className="w-6 h-6 text-[#8B4513]" /> {t('c1MathTitle', 'אתגר חישוב פדיון מעשר שני (+ חומש)')}
+            <h3 className="text-lg font-black text-slate-900 mb-2 flex items-center gap-2">
+              <Calculator className="w-5 h-5 text-blue-600" /> {t('c1MathTitle', 'אתגר חישוב פדיון מעשר שני (+ חומש)')}
             </h3>
 
-            <p className="text-sm sm:text-base text-[#5D4037] font-semibold mb-4 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 font-medium mb-4 leading-relaxed">
               {t('c1MathDesc', 'לפי המשנה (מעשר שני פ"ד): הפודה מעשר שני של עצמו מוסיף חומש! פתור את החישוב:')}
             </p>
 
             {/* Math Question Box */}
-            <div className="bg-[#FDF6E3] border-3 border-[#8B4513] p-4 rounded-3xl mb-4 text-center shadow-md">
-              <div className="text-5xl mb-2">{currentProblem.emoji}</div>
-              <span className="text-sm sm:text-base font-black text-[#8B4513] block mb-1">
+            <div className="bg-slate-50 border border-slate-200 p-4 rounded-2xl mb-4 text-center shadow-xs">
+              <div className="text-4xl mb-2">{currentProblem.emoji}</div>
+              <span className="text-sm sm:text-base font-bold text-slate-900 block mb-1">
                 {currentProblem.fruitName} ({currentProblem.baseValue} {t('coins', 'מטבעות')})
               </span>
-              <p className="text-xs sm:text-sm font-extrabold text-[#5D4037]">
+              <p className="text-xs sm:text-sm font-semibold text-slate-700 mb-2">
                 {t('c1MathPrompt', 'מהו סך הכל מטבעות הכסף לפדיון הפירות כולל חומש (+25%)?')}
               </p>
+
+              {/* Kid Hint for Beginner Mode */}
+              {diffConfig.hasVisualHints && currentProblem.kidHint && (
+                <div className="bg-emerald-50 border border-emerald-200 text-emerald-950 p-2.5 rounded-xl text-xs font-semibold my-2 text-right shadow-xs">
+                  {currentProblem.kidHint}
+                </div>
+              )}
+
+              {/* Mishna citation and study trigger for Scholar & Mishna modes */}
+              {diffConfig.hasMishnaCitations && currentProblem.mishnaQuote && (
+                <div className="bg-purple-50 border border-purple-200 text-purple-950 p-2.5 rounded-xl text-xs font-semibold my-2 flex items-center justify-between gap-2 text-right shadow-xs">
+                  <span className="leading-snug">{currentProblem.mishnaQuote}</span>
+                  {currentProblem.mishnaId && (
+                    <button
+                      onClick={() => openMishnaModal(currentProblem.mishnaId!)}
+                      className="bg-purple-700 hover:bg-purple-800 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shrink-0 flex items-center gap-1 shadow-xs transition-all"
+                    >
+                      <BookOpen className="w-3.5 h-3.5" />
+                      <span>עיין במשנה</span>
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Option Buttons */}
@@ -246,15 +271,15 @@ export const Chapter1Home: React.FC<Chapter1HomeProps> = ({
                   key={opt}
                   disabled={calcFeedback !== null && calcFeedback.isCorrect}
                   onClick={() => handleAnswerCalc(opt)}
-                  className={`py-3 px-3 rounded-2xl border-3 font-extrabold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5 ${
+                  className={`py-2.5 px-3 rounded-xl border font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 shadow-xs ${
                     selectedCalcAnswer === opt
                       ? calcFeedback?.isCorrect
-                        ? 'bg-emerald-600 text-white border-emerald-800 shadow-[0_3px_0_#065F46]'
-                        : 'bg-rose-600 text-white border-rose-800 shadow-[0_3px_0_#9F1239]'
-                      : 'bg-[#FFF9E5] hover:bg-[#FFD700] text-[#8B4513] border-[#8B4513] shadow-[0_3px_0_#8B4513] active:translate-y-0.5 active:shadow-none'
+                        ? 'bg-emerald-600 text-white border-emerald-600 font-extrabold'
+                        : 'bg-rose-600 text-white border-rose-600 font-extrabold'
+                      : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'
                   }`}
                 >
-                  <Coins className="w-4 h-4 text-amber-600" />
+                  <Coins className="w-4 h-4 text-amber-500" />
                   <span>{opt} {t('coins', 'מטבעות')}</span>
                 </button>
               ))}
@@ -263,22 +288,22 @@ export const Chapter1Home: React.FC<Chapter1HomeProps> = ({
             {/* Feedback Message */}
             {calcFeedback && (
               <div
-                className={`p-4 rounded-2xl border-3 text-sm font-bold leading-relaxed mb-4 ${
+                className={`p-3.5 rounded-2xl border text-xs sm:text-sm font-semibold leading-relaxed mb-4 ${
                   calcFeedback.isCorrect
-                    ? 'bg-emerald-100 border-emerald-600 text-emerald-900'
-                    : 'bg-rose-100 border-rose-600 text-rose-900'
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+                    : 'bg-rose-50 border-rose-200 text-rose-950'
                 }`}
               >
-                <div className="flex items-center gap-2 font-black text-base mb-1">
-                  {calcFeedback.isCorrect ? <Check className="w-5 h-5 text-emerald-700" /> : <X className="w-5 h-5 text-rose-700" />}
+                <div className="flex items-center gap-2 font-bold text-sm mb-1">
+                  {calcFeedback.isCorrect ? <Check className="w-4 h-4 text-emerald-600" /> : <X className="w-4 h-4 text-rose-600" />}
                   <span>{calcFeedback.isCorrect ? t('calcCorrect', 'חישוב מדויק!') : t('calcIncorrect', 'חישוב שגוי')}</span>
                 </div>
-                <p className="text-xs sm:text-sm">{calcFeedback.text}</p>
+                <p className="text-xs">{calcFeedback.text}</p>
 
                 {calcFeedback.isCorrect && currentCalcIndex < CALC_PROBLEMS.length - 1 && (
                   <button
                     onClick={handleNextCalcProblem}
-                    className="mt-3 text-xs sm:text-sm bg-[#8B4513] text-white px-4 py-2 rounded-2xl font-black hover:bg-[#5D4037] shadow-[0_3px_0_#5D2E0A] transition-all"
+                    className="mt-3 text-xs bg-slate-800 text-white px-3.5 py-1.5 rounded-xl font-bold hover:bg-slate-900 shadow-xs transition-all"
                   >
                     {t('nextCalcProblem', 'עבור לחישוב הבא ➔')}
                   </button>
@@ -287,30 +312,30 @@ export const Chapter1Home: React.FC<Chapter1HomeProps> = ({
             )}
           </div>
 
-          <div className="text-xs sm:text-sm bg-[#FDF6E3] p-3 rounded-2xl border-2 border-[#D2B48C] text-[#8B4513] text-center font-extrabold">
+          <div className="text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-slate-600 text-center font-bold">
             {t('solvedCalcs', 'חישובים שנפתרו')}: {calcSolvedCount} / {CALC_PROBLEMS.length}
           </div>
         </div>
 
         {/* TASK 2: SACRIFICE LAWS HALAKHIC QUIZ */}
-        <div className="bg-[#FFF9E5] border-4 border-[#D2B48C] rounded-3xl p-5 sm:p-6 shadow-[0_6px_0_#D2B48C] flex flex-col justify-between text-[#5D4037]">
+        <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between text-slate-800">
           <div>
-            <div className="flex items-center justify-between mb-4 border-b-2 border-[#D2B48C] pb-3">
-              <span className="text-sm font-black bg-[#8B4513] text-white px-3.5 py-1 rounded-2xl shadow-sm">
+            <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+              <span className="text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1 rounded-xl">
                 {t('mission', 'משימה')} 2
               </span>
               {completedTasks.includes('c1_scroll') && (
-                <span className="text-sm text-emerald-700 font-extrabold flex items-center gap-1 bg-emerald-100 px-3 py-1 rounded-2xl border border-emerald-400">
-                  <CheckCircle2 className="w-5 h-5" /> {t('taskCompleted', 'הושלם!')}
+                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200">
+                  <CheckCircle2 className="w-4 h-4" /> {t('taskCompleted', 'הושלם!')}
                 </span>
               )}
             </div>
 
-            <h3 className="text-xl font-black text-[#8B4513] mb-2 flex items-center gap-2">
-              <Scroll className="w-6 h-6 text-[#8B4513]" /> {t('c1QuizTitle', 'חידון הלכות קורבנות החג')}
+            <h3 className="text-lg font-black text-slate-900 mb-2 flex items-center gap-2">
+              <Scroll className="w-5 h-5 text-blue-600" /> {t('c1QuizTitle', 'חידון הלכות קורבנות החג')}
             </h3>
 
-            <p className="text-sm sm:text-base text-[#5D4037] font-semibold mb-4 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 font-medium mb-4 leading-relaxed">
               {t('c1QuizDesc', 'ענה על השאלות ההלכתיות כדי לחתום על מגילת קורבנות העלייה לרגל:')}
             </p>
 
@@ -321,10 +346,33 @@ export const Chapter1Home: React.FC<Chapter1HomeProps> = ({
                 const isCorrect = isAnswered && selectedOpt === q.correctOption;
 
                 return (
-                  <div key={q.id} className="bg-[#FDF6E3] border-3 border-[#8B4513] p-4 rounded-3xl shadow-sm">
-                    <p className="text-sm sm:text-base font-extrabold text-[#8B4513] mb-2.5 leading-snug">
+                  <div key={q.id} className="bg-slate-50 border border-slate-200 p-4 rounded-2xl shadow-xs">
+                    <p className="text-xs sm:text-sm font-bold text-slate-900 mb-2.5 leading-snug">
                       {q.id}. {q.question}
                     </p>
+
+                    {/* Kid Hint for Beginner */}
+                    {diffConfig.hasVisualHints && q.kidHint && (
+                      <div className="bg-emerald-50 border border-emerald-200 text-emerald-950 p-2 rounded-xl text-xs font-semibold mb-2.5 text-right shadow-xs">
+                        {q.kidHint}
+                      </div>
+                    )}
+
+                    {/* Mishna citation and study trigger for Scholar & Mishna */}
+                    {diffConfig.hasMishnaCitations && q.mishnaQuote && (
+                      <div className="bg-purple-50 border border-purple-200 text-purple-950 p-2 rounded-xl text-xs font-semibold mb-2.5 flex items-center justify-between gap-2 text-right shadow-xs">
+                        <span className="leading-snug">{q.mishnaQuote}</span>
+                        {q.mishnaId && (
+                          <button
+                            onClick={() => openMishnaModal(q.mishnaId!)}
+                            className="bg-purple-700 hover:bg-purple-800 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg shrink-0 flex items-center gap-1 shadow-xs transition-all"
+                          >
+                            <BookOpen className="w-3 h-3" />
+                            <span>עיין במשנה</span>
+                          </button>
+                        )}
+                      </div>
+                    )}
 
                     <div className="grid grid-cols-1 gap-2">
                       {q.options.map((opt, optIdx) => {
@@ -335,14 +383,14 @@ export const Chapter1Home: React.FC<Chapter1HomeProps> = ({
                             key={optIdx}
                             disabled={isCorrect}
                             onClick={() => handleSelectQuizOption(q.id, optIdx)}
-                            className={`p-3 rounded-2xl text-xs sm:text-sm font-extrabold text-right transition-all border-2 ${
+                            className={`p-2.5 rounded-xl text-xs sm:text-sm font-semibold text-right transition-all border ${
                               isCorrect
                                 ? isSelected
-                                  ? 'bg-emerald-100 border-emerald-600 text-emerald-900 font-black shadow-sm'
-                                  : 'bg-white opacity-50 border-gray-300'
+                                  ? 'bg-emerald-600 text-white border-emerald-600 font-bold shadow-xs'
+                                  : 'bg-white opacity-50 border-slate-200'
                                 : isSelected
-                                ? 'bg-rose-100 border-rose-600 text-rose-900 font-bold'
-                                : 'bg-white border-[#D2B48C] hover:bg-[#FFD700] text-[#8B4513]'
+                                ? 'bg-rose-600 text-white border-rose-600 font-bold'
+                                : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700 shadow-xs'
                             }`}
                           >
                             <span>{opt}</span>
@@ -353,12 +401,12 @@ export const Chapter1Home: React.FC<Chapter1HomeProps> = ({
 
                     {isAnswered && (
                       isCorrect ? (
-                        <p className="text-xs text-emerald-800 font-bold mt-2 pt-2 border-t border-[#D2B48C]">
+                        <p className="text-xs text-emerald-800 font-bold mt-2 pt-2 border-t border-emerald-200">
                           💡 {q.explanation}
                         </p>
                       ) : (
-                        <div className="mt-2 text-xs font-bold text-rose-800 bg-rose-100 p-2 rounded-xl border border-rose-300 flex items-center gap-1.5">
-                          <X className="w-4 h-4 text-rose-700" />
+                        <div className="mt-2 text-xs font-bold text-rose-800 bg-rose-50 p-2 rounded-xl border border-rose-200 flex items-center gap-1.5">
+                          <X className="w-4 h-4 text-rose-600" />
                           <span>{t('incorrect', 'תשובה שגויה! נסה שנית.')}</span>
                         </div>
                       )
@@ -369,60 +417,60 @@ export const Chapter1Home: React.FC<Chapter1HomeProps> = ({
             </div>
           </div>
 
-          <div className="text-xs bg-[#FDF6E3] p-2.5 rounded-xl border-2 border-[#D2B48C] text-[#8B4513] text-center font-bold">
+          <div className="text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-slate-600 text-center font-bold">
             {t('quizScoreLabel', 'ציון בחידון ההלכה')}: {quizScore} / {SACRIFICE_QUIZ.length} {t('correctAnswers', 'תשובות נכונות')}
           </div>
         </div>
 
         {/* TASK 3: PACKING BACKPACK & HALAKHIC PREREQUISITES */}
-        <div className="bg-[#FFF9E5] border-4 border-[#D2B48C] rounded-3xl p-5 sm:p-6 shadow-[0_6px_0_#D2B48C] flex flex-col justify-between text-[#5D4037]">
+        <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between text-slate-800">
           <div>
-            <div className="flex items-center justify-between mb-4 border-b-2 border-[#D2B48C] pb-3">
-              <span className="text-sm font-black bg-[#8B4513] text-white px-3.5 py-1 rounded-2xl shadow-sm">
+            <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+              <span className="text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1 rounded-xl">
                 {t('mission', 'משימה')} 3
               </span>
               {completedTasks.includes('c1_pack') && (
-                <span className="text-sm text-emerald-700 font-extrabold flex items-center gap-1 bg-emerald-100 px-3 py-1 rounded-2xl border border-emerald-400">
-                  <CheckCircle2 className="w-5 h-5" /> {t('taskCompleted', 'הושלם!')}
+                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200">
+                  <CheckCircle2 className="w-4 h-4" /> {t('taskCompleted', 'הושלם!')}
                 </span>
               )}
             </div>
 
-            <h3 className="text-xl font-black text-[#8B4513] mb-2">{t('c1PackTitle', 'אריזת תרמיל המסע וטהרה')}</h3>
+            <h3 className="text-lg font-black text-slate-900 mb-2">{t('c1PackTitle', 'אריזת תרמיל המסע וטהרה')}</h3>
 
-            <p className="text-sm sm:text-base text-[#5D4037] font-semibold mb-4 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 font-medium mb-4 leading-relaxed">
               {t('c1PackDesc', 'ענה על השאלה ההלכתית עבור כל חפץ כדי לארוז אותו בתרמיל המסע:')}
             </p>
 
-            <div className="space-y-4 mb-4">
+            <div className="space-y-3 mb-4">
               {packedGear.map((item) => {
                 const isExpanded = activePackQuestionId === item.id;
 
                 return (
                   <div
                     key={item.id}
-                    className={`p-4 rounded-3xl border-3 transition-all ${
+                    className={`p-3.5 rounded-2xl border transition-all ${
                       item.packed
-                        ? 'bg-emerald-50/90 border-emerald-500 shadow-sm'
+                        ? 'bg-emerald-50/70 border-emerald-300 shadow-xs'
                         : isExpanded
-                        ? 'bg-[#FFD700]/30 border-[#8B4513] shadow-md'
-                        : 'bg-[#FDF6E3] hover:bg-[#FFD700]/30 border-[#D2B48C]'
+                        ? 'bg-blue-50/60 border-blue-300 shadow-xs'
+                        : 'bg-slate-50/60 hover:bg-slate-50 border-slate-200'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-start gap-3 flex-1">
-                        <span className="text-3xl mt-0.5">{item.icon}</span>
+                      <div className="flex items-start gap-2.5 flex-1">
+                        <span className="text-2xl mt-0.5">{item.icon}</span>
                         <div>
-                          <span className="text-sm sm:text-base font-extrabold text-[#8B4513] block">{item.name}</span>
-                          <span className="text-xs sm:text-sm text-[#5D4037] font-semibold block leading-snug mt-1">
+                          <span className="text-xs sm:text-sm font-bold text-slate-900 block">{item.name}</span>
+                          <span className="text-[11px] text-slate-500 font-medium block leading-snug mt-0.5">
                             📜 {item.halakhaRule}
                           </span>
                         </div>
                       </div>
 
                       {item.packed ? (
-                        <span className="text-xs sm:text-sm text-emerald-700 font-black flex items-center gap-1 shrink-0 bg-emerald-100 px-3 py-1 rounded-2xl border border-emerald-400">
-                          <CheckCircle2 className="w-5 h-5" /> {t('packedTag', 'ארוז!')}
+                        <span className="text-xs text-emerald-700 font-bold flex items-center gap-1 shrink-0 bg-emerald-100/80 px-2.5 py-1 rounded-xl border border-emerald-300">
+                          <CheckCircle2 className="w-4 h-4" /> {t('packedTag', 'ארוז!')}
                         </span>
                       ) : (
                         <button
@@ -430,7 +478,7 @@ export const Chapter1Home: React.FC<Chapter1HomeProps> = ({
                             soundManager.playClick();
                             setActivePackQuestionId(isExpanded ? null : item.id);
                           }}
-                          className="text-xs sm:text-sm bg-[#8B4513] hover:bg-[#5D4037] text-white px-3 py-1.5 rounded-2xl font-black shrink-0 transition-all shadow-[0_3px_0_#5D2E0A] active:translate-y-0.5 active:shadow-none"
+                          className="text-xs bg-slate-800 hover:bg-slate-900 text-white px-3 py-1.5 rounded-xl font-bold shrink-0 transition-all shadow-xs active:scale-95"
                         >
                           {isExpanded ? t('closeQuestion', 'סגור שאלה') : t('answerAndPack', 'ענה וארוז ❓')}
                         </button>
@@ -439,17 +487,40 @@ export const Chapter1Home: React.FC<Chapter1HomeProps> = ({
 
                     {/* Question Box when expanded and not packed */}
                     {!item.packed && (isExpanded || packedGear.filter(g => !g.packed)[0]?.id === item.id) && (
-                      <div className="mt-3 pt-3 border-t-2 border-[#D2B48C] bg-white/90 p-4 rounded-2xl">
-                        <p className="text-sm font-black text-[#8B4513] mb-3 leading-snug">
+                      <div className="mt-3 pt-3 border-t border-slate-200 bg-white p-3.5 rounded-xl">
+                        <p className="text-xs sm:text-sm font-bold text-slate-900 mb-2.5 leading-snug">
                           ❓ {item.question}
                         </p>
 
-                        <div className="space-y-2">
+                        {/* Kid Hint for Beginner */}
+                        {diffConfig.hasVisualHints && item.kidHint && (
+                          <div className="bg-emerald-50 border border-emerald-200 text-emerald-950 p-2 rounded-xl text-xs font-semibold mb-2.5 text-right shadow-xs">
+                            {item.kidHint}
+                          </div>
+                        )}
+
+                        {/* Mishna Citation and study trigger for Scholar & Mishna */}
+                        {diffConfig.hasMishnaCitations && item.mishnaQuote && (
+                          <div className="bg-purple-50 border border-purple-200 text-purple-950 p-2 rounded-xl text-xs font-semibold mb-2.5 flex items-center justify-between gap-2 text-right shadow-xs">
+                            <span className="leading-snug">{item.mishnaQuote}</span>
+                            {item.mishnaId && (
+                              <button
+                                onClick={() => openMishnaModal(item.mishnaId!)}
+                                className="bg-purple-700 hover:bg-purple-800 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg shrink-0 flex items-center gap-1 shadow-xs transition-all"
+                              >
+                                <BookOpen className="w-3 h-3" />
+                                <span>עיין במשנה</span>
+                              </button>
+                            )}
+                          </div>
+                        )}
+
+                        <div className="space-y-1.5">
                           {item.options.map((opt, optIdx) => (
                             <button
                               key={optIdx}
                               onClick={() => handleAnswerPackQuestion(item.id, optIdx)}
-                              className="w-full p-3 rounded-2xl text-xs sm:text-sm font-extrabold text-right bg-[#FDF6E3] hover:bg-[#FFD700] border-2 border-[#8B4513] text-[#8B4513] transition-all leading-relaxed shadow-sm"
+                              className="w-full p-2.5 rounded-xl text-xs font-bold text-right bg-slate-50 hover:bg-blue-50/80 border border-slate-200 hover:border-blue-300 text-slate-800 transition-all leading-snug shadow-xs"
                             >
                               {opt}
                             </button>
@@ -458,10 +529,10 @@ export const Chapter1Home: React.FC<Chapter1HomeProps> = ({
 
                         {packFeedback && packFeedback.id === item.id && (
                           <div
-                            className={`mt-3 p-3 rounded-2xl text-xs sm:text-sm font-bold ${
+                            className={`mt-2.5 p-2.5 rounded-xl text-xs font-bold ${
                               packFeedback.isCorrect
-                                ? 'bg-emerald-100 text-emerald-900 border border-emerald-400'
-                                : 'bg-rose-100 text-rose-900 border border-rose-400'
+                                ? 'bg-emerald-50 text-emerald-900 border border-emerald-200'
+                                : 'bg-rose-50 text-rose-900 border border-rose-200'
                             }`}
                           >
                             {packFeedback.text}
@@ -472,7 +543,7 @@ export const Chapter1Home: React.FC<Chapter1HomeProps> = ({
 
                     {/* Packed Success Explanation */}
                     {item.packed && (
-                      <p className="text-xs sm:text-sm text-emerald-800 font-bold mt-2 pt-1 border-t border-emerald-200">
+                      <p className="text-xs text-emerald-800 font-bold mt-2 pt-1 border-t border-emerald-100">
                         💡 {item.explanation}
                       </p>
                     )}
@@ -482,7 +553,7 @@ export const Chapter1Home: React.FC<Chapter1HomeProps> = ({
             </div>
           </div>
 
-          <div className="text-xs sm:text-sm bg-[#FDF6E3] p-3 rounded-2xl border-2 border-[#D2B48C] text-[#8B4513] text-center font-extrabold">
+          <div className="text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-slate-600 text-center font-bold">
             {t('itemsPacked', 'חפצים שנארזו')}: {packedGear.filter((g) => g.packed).length} / 4
           </div>
         </div>
@@ -498,10 +569,10 @@ export const Chapter1Home: React.FC<Chapter1HomeProps> = ({
       />
 
       {/* Chapter Progress & Navigation */}
-      <div className="flex items-center justify-between bg-[#FFF9E5] border-4 border-[#D2B48C] p-5 sm:p-6 rounded-3xl shadow-[0_6px_0_#D2B48C] text-[#8B4513]">
+      <div className="flex items-center justify-between bg-white border border-slate-200 p-5 sm:p-6 rounded-3xl shadow-sm text-slate-800">
         <div>
-          <span className="text-xs sm:text-sm text-[#8B4513]/80 font-bold block">{t('progressInChapter', 'התקדמות בפרק א\'')}</span>
-          <span className="text-base sm:text-lg font-black text-[#8B4513]">
+          <span className="text-xs text-slate-500 font-bold block">{t('progressInChapter', 'התקדמות בפרק א\'')}</span>
+          <span className="text-base sm:text-lg font-black text-slate-900">
             {completedTasks.filter((task) => task.startsWith('c1_')).length} / 3 {t('tasksCompleted', 'משימות הושלמו')}
           </span>
         </div>
@@ -512,14 +583,14 @@ export const Chapter1Home: React.FC<Chapter1HomeProps> = ({
             soundManager.playSuccess();
             onNextChapter();
           }}
-          className={`px-6 py-3.5 rounded-2xl font-black text-sm sm:text-base flex items-center gap-2 shadow.lg transition-all ${
+          className={`px-6 py-3 rounded-2xl font-bold text-sm flex items-center gap-2 shadow-xs transition-all active:scale-98 ${
             canProgress
-              ? 'bg-[#FF4444] hover:bg-red-600 text-white border-b-4 border-red-800 active:translate-y-0.5 animate-bounce shadow-[0_4px_0_#991B1B]'
-              : 'bg-gray-200 text-gray-500 border-2 border-gray-300 cursor-not-allowed'
+              ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm shadow-blue-200'
+              : 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
           }`}
         >
           <span>{t('nextChapterBtn', 'צא לדרך לירושלים!')}</span>
-          <ArrowLeft className="w-5 h-5" />
+          <ArrowLeft className="w-4 h-4" />
         </button>
       </div>
     </div>

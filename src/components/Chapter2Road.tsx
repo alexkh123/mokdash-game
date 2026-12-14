@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Music, CheckCircle2, ArrowLeft, Heart, Compass, Sparkles, HelpCircle, Check, X } from 'lucide-react';
+import { Music, CheckCircle2, ArrowLeft, Heart, Compass, Sparkles, HelpCircle, Check, X, BookOpen } from 'lucide-react';
 import { soundManager } from '../utils/audio';
 import { OptionalBonusQuiz, BonusQuestion } from './OptionalBonusQuiz';
 import { useLanguage } from '../context/LanguageContext';
+import { useDifficulty } from '../context/DifficultyContext';
 import { getChapterContent } from '../data/localizedChapterContent';
 import { getChapter2Questions } from '../data/localizedQuestions';
 import { shuffleQuestion } from '../utils/shuffle';
@@ -65,6 +66,7 @@ export const Chapter2Road: React.FC<Chapter2RoadProps> = ({
   completedTasks,
 }) => {
   const { language, t } = useLanguage();
+  const { difficulty, config: diffConfig, openMishnaModal } = useDifficulty();
   const chapterContent = getChapterContent(language);
   const localizedQ = useMemo(() => getChapter2Questions(language), [language]);
 
@@ -196,43 +198,43 @@ export const Chapter2Road: React.FC<Chapter2RoadProps> = ({
   return (
     <div className="space-y-6">
       {/* Intro Banner */}
-      <div className="bg-[#FFD700] p-4 sm:p-5 rounded-3xl border-4 border-[#8B4513] shadow-md text-[#8B4513]">
-        <h2 className="text-xl sm:text-2xl font-black font-heading mb-1">
+      <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm text-slate-800">
+        <h2 className="text-xl sm:text-2xl font-black font-heading mb-1 text-slate-900">
           {chapterContent.c2.title}
         </h2>
-        <p className="text-xs sm:text-sm font-bold leading-relaxed">
+        <p className="text-sm sm:text-base font-medium text-slate-600 leading-relaxed">
           {chapterContent.c2.subTitle}
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* TASK 1: RHYTHM SONG GAME */}
-        <div className="bg-[#FFF9E5] border-4 border-[#D2B48C] rounded-3xl p-4 sm:p-5 shadow-md flex flex-col justify-between text-[#5D4037]">
+        <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between text-slate-800">
           <div>
-            <div className="flex items-center justify-between mb-3 border-b-2 border-[#D2B48C] pb-2">
-              <span className="text-xs font-bold bg-[#8B4513] text-white px-3 py-1 rounded-xl">
+            <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+              <span className="text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1 rounded-xl">
                 {t('mission', 'משימה')} 1
               </span>
               {completedTasks.includes('c2_song') && (
-                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1">
+                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200">
                   <CheckCircle2 className="w-4 h-4" /> {t('taskCompleted', 'הושלם!')}
                 </span>
               )}
             </div>
 
-            <h3 className="text-lg font-bold text-[#8B4513] mb-1 flex items-center gap-2">
-              <Music className="w-5 h-5 text-[#8B4513]" /> {t('c2SongTitle', 'שירת שירי המעלות')}
+            <h3 className="text-lg font-black text-slate-900 mb-2 flex items-center gap-2">
+              <Music className="w-5 h-5 text-blue-600" /> {t('c2SongTitle', 'שירת שירי המעלות')}
             </h3>
 
-            <p className="text-xs text-[#5D4037] font-medium mb-3">
-              {t('c2SongDesc', 'לחץ על התוף המוזהב כשהוא מהבהב בקצב כדי לשיר עם השיירה העולה לירושלים:')}
+            <p className="text-xs sm:text-sm text-slate-600 font-medium mb-4 leading-relaxed">
+              {t('c2SongDesc', 'לחץ על התוף כשהוא מהבהב בקצב כדי לשיר עם השיירה העולה לירושלים:')}
             </p>
 
             {/* Song Verse Box */}
-            <div className="bg-[#FDF6E3] border-2 border-[#8B4513] p-3 rounded-2xl mb-3 text-center shadow-sm">
-              <p className="text-xs sm:text-sm font-serif-hebrew font-bold text-[#8B4513] leading-relaxed animate-pulse">
-                "{songVerse}"
+            <div className="bg-slate-50 border border-slate-200 p-4 rounded-2xl mb-4 text-center shadow-xs">
+              <p className="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">
+                &ldquo;{songVerse}&rdquo;
               </p>
             </div>
 
@@ -240,10 +242,10 @@ export const Chapter2Road: React.FC<Chapter2RoadProps> = ({
             <button
               onClick={handlePlayFullSong}
               disabled={isPlayingSongAudio}
-              className={`w-full mb-4 py-2 px-3 rounded-xl font-black text-xs border-2 shadow-sm transition-all flex items-center justify-center gap-2 ${
+              className={`w-full mb-4 py-2.5 px-3 rounded-xl font-bold text-xs border shadow-xs transition-all flex items-center justify-center gap-2 ${
                 isPlayingSongAudio
-                  ? 'bg-amber-300 text-[#8B4513] border-[#8B4513] animate-pulse'
-                  : 'bg-[#8B4513] hover:bg-[#5D4037] text-white border-[#FFD700] active:translate-y-0.5'
+                  ? 'bg-blue-50 text-blue-800 border-blue-300 animate-pulse'
+                  : 'bg-slate-800 hover:bg-slate-900 text-white border-slate-800 active:scale-98'
               }`}
             >
               <span>{isPlayingSongAudio ? t('songPlaying', '🔊 מנגן ושר את השיר בקול...') : t('playSongBtn', '🔊 השמע את השיר בנגינה ושירה בפועל 🎵')}</span>
@@ -257,14 +259,14 @@ export const Chapter2Road: React.FC<Chapter2RoadProps> = ({
                   <button
                     key={b}
                     onClick={() => handleTapBeat(b)}
-                    className={`py-3 rounded-2xl font-black text-sm border-2 transition-all flex flex-col items-center gap-1 ${
+                    className={`py-3 rounded-xl font-bold text-sm border transition-all flex flex-col items-center gap-1 shadow-xs ${
                       isActive
-                        ? 'bg-[#FFD700] text-[#8B4513] border-[#8B4513] shadow-md scale-105 active:translate-y-0.5 animate-pulse'
-                        : 'bg-[#FDF6E3] text-[#8B4513] border-[#D2B48C] hover:bg-[#FFF9E5]'
+                        ? 'bg-blue-600 text-white border-blue-600 scale-105 shadow-md animate-pulse'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                     }`}
                   >
                     <span>🥁</span>
-                    <span className="text-xs">{b}</span>
+                    <span className="text-xs font-black">{b}</span>
                   </button>
                 );
               })}
@@ -272,13 +274,13 @@ export const Chapter2Road: React.FC<Chapter2RoadProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-xs text-[#8B4513] font-bold">
+            <div className="flex items-center justify-between text-xs text-slate-600 font-bold">
               <span>{t('songProgress', 'התקדמות השיר')}</span>
               <span>{Math.min(100, songProgress * 10)}%</span>
             </div>
-            <div className="w-full bg-[#FDF6E3] h-3 rounded-full overflow-hidden border-2 border-[#8B4513]">
+            <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200">
               <div
-                className="bg-[#FFD700] h-full transition-all duration-300"
+                className="bg-blue-600 h-full transition-all duration-300 rounded-full"
                 style={{ width: `${Math.min(100, songProgress * 10)}%` }}
               />
             </div>
@@ -286,51 +288,80 @@ export const Chapter2Road: React.FC<Chapter2RoadProps> = ({
         </div>
 
         {/* TASK 2: HOSPITALITY & DEMAI TITHING QUIZ */}
-        <div className="bg-[#FFF9E5] border-4 border-[#D2B48C] rounded-3xl p-4 sm:p-5 shadow-md flex flex-col justify-between text-[#5D4037]">
+        <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between text-slate-800">
           <div>
-            <div className="flex items-center justify-between mb-3 border-b-2 border-[#D2B48C] pb-2">
-              <span className="text-xs font-bold bg-[#8B4513] text-white px-3 py-1 rounded-xl">
+            <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+              <span className="text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1 rounded-xl">
                 {t('mission', 'משימה')} 2
               </span>
               {completedTasks.includes('c2_hospitality') && (
-                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1">
+                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200">
                   <CheckCircle2 className="w-4 h-4" /> {t('taskCompleted', 'הושלם!')}
                 </span>
               )}
             </div>
 
-            <h3 className="text-lg font-bold text-[#8B4513] mb-1 flex items-center gap-2">
-              <Heart className="w-5 h-5 text-red-600" /> {t('c2HospitalityTitle', 'הכנסת אורחים והלכות דמאי')}
+            <h3 className="text-lg font-black text-slate-900 mb-2 flex items-center gap-2">
+              <Heart className="w-5 h-5 text-rose-500" /> {t('c2HospitalityTitle', 'הכנסת אורחים והלכות דמאי')}
             </h3>
 
-            <p className="text-xs text-[#5D4037] font-medium mb-3">
-              {t('c2HospitalityDesc', 'שתף מים с הנוסעים וענה על שאלה בהלכות פירות פונדק ("דמאי"):')}
+            <p className="text-xs sm:text-sm text-slate-600 font-medium mb-4 leading-relaxed">
+              {t('c2HospitalityDesc', 'שתף מים עם הנוסעים וענה על שאלה בהלכות פירות פונדק ("דמאי"):')}
             </p>
 
             <button
               disabled={sharedWater}
               onClick={handleShareWater}
-              className={`w-full p-2.5 rounded-2xl border-2 text-right transition-all flex items-center justify-between mb-3 ${
+              className={`w-full p-3 rounded-2xl border text-right transition-all flex items-center justify-between mb-4 ${
                 sharedWater
-                  ? 'bg-amber-100/50 border-[#D2B48C] opacity-75'
-                  : 'bg-[#FDF6E3] hover:bg-[#FFD700] border-[#8B4513] shadow-sm active:translate-y-0.5'
+                  ? 'bg-emerald-50/70 border-emerald-300'
+                  : 'bg-slate-50 hover:bg-slate-100 border-slate-200 shadow-xs active:scale-98'
               }`}
             >
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5">
                 <span className="text-2xl">🥤</span>
                 <div>
-                  <span className="text-xs font-bold text-[#8B4513] block">{t('serveWaterBtn', 'השקה מים קרים לעולים לרגל')}</span>
-                  <span className="text-[10px] text-[#5D4037]">{t('serveWaterSub', 'מצוות הכנסת אורחים במעלה ההר')}</span>
+                  <span className="text-xs sm:text-sm font-bold text-slate-900 block">{t('serveWaterBtn', 'השקה מים קרים לעולים לרגל')}</span>
+                  <span className="text-[11px] text-slate-500 font-medium">{t('serveWaterSub', 'מצוות הכנסת אורחים במעלה ההר')}</span>
                 </div>
               </div>
-              {sharedWater ? <CheckCircle2 className="w-4 h-4 text-emerald-600" /> : <span className="text-[10px] bg-[#8B4513] text-white px-2 py-0.5 rounded-xl font-bold">{t('shareWaterTag', 'שתף מים')}</span>}
+              {sharedWater ? (
+                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1 bg-emerald-100 px-2 py-0.5 rounded-lg border border-emerald-300">
+                  <CheckCircle2 className="w-3.5 h-3.5" /> שותף!
+                </span>
+              ) : (
+                <span className="text-xs bg-slate-800 text-white px-2.5 py-1 rounded-xl font-bold">{t('shareWaterTag', 'שתף מים')}</span>
+              )}
             </button>
 
             {/* Demai Quiz Box */}
-            <div className="bg-[#FDF6E3] border-2 border-[#8B4513] p-3 rounded-2xl shadow-sm">
-              <p className="text-xs font-bold text-[#8B4513] mb-2 leading-tight">
+            <div className="bg-slate-50 border border-slate-200 p-4 rounded-2xl shadow-xs">
+              <p className="text-xs sm:text-sm font-bold text-slate-900 mb-2.5 leading-snug">
                 {demaiQuestion.question}
               </p>
+
+              {/* Kid Hint */}
+              {diffConfig.hasVisualHints && demaiQuestion.kidHint && (
+                <div className="bg-emerald-50 border border-emerald-200 text-emerald-950 p-2 rounded-xl text-xs font-semibold mb-2.5 text-right shadow-xs">
+                  {demaiQuestion.kidHint}
+                </div>
+              )}
+
+              {/* Mishna Citation */}
+              {diffConfig.hasMishnaCitations && demaiQuestion.mishnaQuote && (
+                <div className="bg-purple-50 border border-purple-200 text-purple-950 p-2 rounded-xl text-xs font-semibold mb-2.5 flex items-center justify-between gap-2 text-right shadow-xs">
+                  <span className="leading-snug">{demaiQuestion.mishnaQuote}</span>
+                  {demaiQuestion.mishnaId && (
+                    <button
+                      onClick={() => openMishnaModal(demaiQuestion.mishnaId!)}
+                      className="bg-purple-700 hover:bg-purple-800 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg shrink-0 flex items-center gap-1 shadow-xs transition-all"
+                    >
+                      <BookOpen className="w-3 h-3" />
+                      <span>עיין במשנה</span>
+                    </button>
+                  )}
+                </div>
+              )}
 
               <div className="space-y-1.5">
                 {demaiQuestion.options.map((opt, optIdx) => {
@@ -342,14 +373,14 @@ export const Chapter2Road: React.FC<Chapter2RoadProps> = ({
                       key={optIdx}
                       disabled={isDemaiCorrect}
                       onClick={() => handleAnswerDemaiQuiz(optIdx)}
-                      className={`w-full p-2 rounded-xl text-xs font-bold text-right transition-all border ${
+                      className={`w-full p-2.5 rounded-xl text-xs sm:text-sm font-semibold text-right transition-all border ${
                         isDemaiCorrect
                           ? isSelected
-                            ? 'bg-emerald-100 border-emerald-600 text-emerald-900 font-black'
-                            : 'bg-white opacity-50 border-gray-300'
+                            ? 'bg-emerald-600 text-white border-emerald-600 font-bold shadow-xs'
+                            : 'bg-white opacity-50 border-slate-200'
                           : isSelected
-                          ? 'bg-rose-100 border-rose-600 text-rose-900 font-bold'
-                          : 'bg-white border-[#D2B48C] hover:bg-[#FFD700] text-[#8B4513]'
+                          ? 'bg-rose-600 text-white border-rose-600 font-bold'
+                          : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700 shadow-xs'
                       }`}
                     >
                       <span>{opt}</span>
@@ -360,12 +391,12 @@ export const Chapter2Road: React.FC<Chapter2RoadProps> = ({
 
               {demaiQuizAnswered && (
                 selectedDemaiOption === demaiQuestion.correctOption ? (
-                  <p className="text-[10px] text-emerald-800 font-bold mt-2 pt-1 border-t border-[#D2B48C]">
+                  <p className="text-xs text-emerald-800 font-bold mt-2.5 pt-2 border-t border-emerald-200">
                     💡 {t('demaiExplanation', 'לפי המשנה במסכת דמאי: עמי הארץ נחשדו שלא להפריש מעשר שני ותרומת מעשר, ולכן האוכל אצלם מעשר דמאי!')}
                   </p>
                 ) : (
-                  <div className="mt-2 text-xs font-bold text-rose-800 bg-rose-100 p-2 rounded-xl border border-rose-300 flex items-center gap-1.5">
-                    <X className="w-4 h-4 text-rose-700" />
+                  <div className="mt-2.5 text-xs font-bold text-rose-800 bg-rose-50 p-2 rounded-xl border border-rose-200 flex items-center gap-1.5">
+                    <X className="w-4 h-4 text-rose-600" />
                     <span>{t('incorrect', 'תשובה שגויה! נסה שנית.')}</span>
                   </div>
                 )
@@ -373,38 +404,61 @@ export const Chapter2Road: React.FC<Chapter2RoadProps> = ({
             </div>
           </div>
 
-          <div className="text-xs bg-[#FDF6E3] p-2.5 rounded-xl border-2 border-[#D2B48C] text-[#8B4513] text-center font-bold">
+          <div className="text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-slate-600 text-center font-bold mt-3">
             {t('statusLabel', 'סטטוס')}: {sharedWater && demaiQuizAnswered ? t('completedExcellence', 'הושלם בהצטיינות!') : t('hospitalityPrompt', 'השקה מים וענה על שאלת דמאי')}
           </div>
         </div>
 
         {/* TASK 3: JERUSALEM LOOKOUT & PILGRIMAGE TRIVIA */}
-        <div className="bg-[#FFF9E5] border-4 border-[#D2B48C] rounded-3xl p-4 sm:p-5 shadow-md flex flex-col justify-between text-[#5D4037]">
+        <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between text-slate-800">
           <div>
-            <div className="flex items-center justify-between mb-3 border-b-2 border-[#D2B48C] pb-2">
-              <span className="text-xs font-bold bg-[#8B4513] text-white px-3 py-1 rounded-xl">
+            <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+              <span className="text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1 rounded-xl">
                 {t('mission', 'משימה')} 3
               </span>
               {completedTasks.includes('c2_overlook') && (
-                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1">
+                <span className="text-xs text-emerald-700 font-bold flex items-center gap-1 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200">
                   <CheckCircle2 className="w-4 h-4" /> {t('taskCompleted', 'הושלם!')}
                 </span>
               )}
             </div>
 
-            <h3 className="text-lg font-bold text-[#8B4513] mb-1 flex items-center gap-2">
-              <Compass className="w-5 h-5 text-[#8B4513]" /> {t('c2OverlookTitle', 'תצפית הר הצופים והלכות הראייה')}
+            <h3 className="text-lg font-black text-slate-900 mb-2 flex items-center gap-2">
+              <Compass className="w-5 h-5 text-blue-600" /> {t('c2OverlookTitle', 'תצפית הר הצופים והלכות הראייה')}
             </h3>
 
-            <p className="text-xs text-[#5D4037] font-medium mb-3">
+            <p className="text-xs sm:text-sm text-slate-600 font-medium mb-4 leading-relaxed">
               {t('c2OverlookDesc', 'מול חומות ירושלים, ענה על שאלת המשנה במסכת חגיגה (פ"א מ"א):')}
             </p>
 
             {/* Overlook Quiz Box */}
-            <div className="bg-[#FDF6E3] border-2 border-[#8B4513] p-3 rounded-2xl shadow-sm mb-3">
-              <p className="text-xs font-bold text-[#8B4513] mb-2 leading-tight">
+            <div className="bg-slate-50 border border-slate-200 p-4 rounded-2xl shadow-xs mb-3">
+              <p className="text-xs sm:text-sm font-bold text-slate-900 mb-2.5 leading-snug">
                 {overlookQuestion.question}
               </p>
+
+              {/* Kid Hint */}
+              {diffConfig.hasVisualHints && overlookQuestion.kidHint && (
+                <div className="bg-emerald-50 border border-emerald-200 text-emerald-950 p-2 rounded-xl text-xs font-semibold mb-2.5 text-right shadow-xs">
+                  {overlookQuestion.kidHint}
+                </div>
+              )}
+
+              {/* Mishna Citation */}
+              {diffConfig.hasMishnaCitations && overlookQuestion.mishnaQuote && (
+                <div className="bg-purple-50 border border-purple-200 text-purple-950 p-2 rounded-xl text-xs font-semibold mb-2.5 flex items-center justify-between gap-2 text-right shadow-xs">
+                  <span className="leading-snug">{overlookQuestion.mishnaQuote}</span>
+                  {overlookQuestion.mishnaId && (
+                    <button
+                      onClick={() => openMishnaModal(overlookQuestion.mishnaId!)}
+                      className="bg-purple-700 hover:bg-purple-800 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg shrink-0 flex items-center gap-1 shadow-xs transition-all"
+                    >
+                      <BookOpen className="w-3 h-3" />
+                      <span>עיין במשנה</span>
+                    </button>
+                  )}
+                </div>
+              )}
 
               <div className="space-y-1.5">
                 {overlookQuestion.options.map((opt, optIdx) => {
@@ -416,14 +470,14 @@ export const Chapter2Road: React.FC<Chapter2RoadProps> = ({
                       key={optIdx}
                       disabled={isOverlookCorrect}
                       onClick={() => handleAnswerOverlookQuiz(optIdx)}
-                      className={`w-full p-2 rounded-xl text-xs font-bold text-right transition-all border ${
+                      className={`w-full p-2.5 rounded-xl text-xs sm:text-sm font-semibold text-right transition-all border ${
                         isOverlookCorrect
                           ? isSelected
-                            ? 'bg-emerald-100 border-emerald-600 text-emerald-900 font-black'
-                            : 'bg-white opacity-50 border-gray-300'
+                            ? 'bg-emerald-600 text-white border-emerald-600 font-bold shadow-xs'
+                            : 'bg-white opacity-50 border-slate-200'
                           : isSelected
-                          ? 'bg-rose-100 border-rose-600 text-rose-900 font-bold'
-                          : 'bg-white border-[#D2B48C] hover:bg-[#FFD700] text-[#8B4513]'
+                          ? 'bg-rose-600 text-white border-rose-600 font-bold'
+                          : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700 shadow-xs'
                       }`}
                     >
                       <span>{opt}</span>
@@ -434,12 +488,12 @@ export const Chapter2Road: React.FC<Chapter2RoadProps> = ({
 
               {overlookQuizAnswered && (
                 selectedOverlookOption === overlookQuestion.correctOption ? (
-                  <p className="text-[10px] text-emerald-800 font-bold mt-2 pt-1 border-t border-[#D2B48C]">
+                  <p className="text-xs text-emerald-800 font-bold mt-2.5 pt-2 border-t border-emerald-200">
                     💡 {t('overlookExplanation', '"הכל חייבין בראייה, חוץ מחרש שוטה וקטן... ומי שאינו יכול לעלות ברגליו"!')}
                   </p>
                 ) : (
-                  <div className="mt-2 text-xs font-bold text-rose-800 bg-rose-100 p-2 rounded-xl border border-rose-300 flex items-center gap-1.5">
-                    <X className="w-4 h-4 text-rose-700" />
+                  <div className="mt-2.5 text-xs font-bold text-rose-800 bg-rose-50 p-2 rounded-xl border border-rose-200 flex items-center gap-1.5">
+                    <X className="w-4 h-4 text-rose-600" />
                     <span>{t('incorrect', 'תשובה שגויה! נסה שנית.')}</span>
                   </div>
                 )
@@ -447,7 +501,7 @@ export const Chapter2Road: React.FC<Chapter2RoadProps> = ({
             </div>
           </div>
 
-          <div className="text-xs bg-[#FDF6E3] p-2.5 rounded-xl border-2 border-[#D2B48C] text-[#8B4513] text-center font-bold">
+          <div className="text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-slate-600 text-center font-bold">
             ברכת המקום: {overlookQuizAnswered ? 'שנאמרה בהצטיינות! ✨' : 'ענה על שאלת הראייה'}
           </div>
         </div>
@@ -463,10 +517,10 @@ export const Chapter2Road: React.FC<Chapter2RoadProps> = ({
       />
 
       {/* Chapter Progress & Navigation */}
-      <div className="flex items-center justify-between bg-[#FFF9E5] border-4 border-[#D2B48C] p-4 rounded-3xl shadow-md text-[#8B4513]">
+      <div className="flex items-center justify-between bg-white border border-slate-200 p-5 sm:p-6 rounded-3xl shadow-sm text-slate-800">
         <div>
-          <span className="text-xs text-[#8B4513]/80 font-bold block">{t('progressInChapter', 'התקדמות בפרק ב\'')}</span>
-          <span className="text-sm font-black text-[#8B4513]">
+          <span className="text-xs text-slate-500 font-bold block">{t('progressInChapter', 'התקדמות בפרק ב\'')}</span>
+          <span className="text-base sm:text-lg font-black text-slate-900">
             {completedTasks.filter((task) => task.startsWith('c2_')).length} / 3 {t('tasksCompleted', 'משימות הושלמו')}
           </span>
         </div>
@@ -477,10 +531,10 @@ export const Chapter2Road: React.FC<Chapter2RoadProps> = ({
             soundManager.playSuccess();
             onNextChapter();
           }}
-          className={`px-6 py-3 rounded-2xl font-black text-sm flex items-center gap-2 shadow-lg transition-all ${
+          className={`px-6 py-3 rounded-2xl font-bold text-sm flex items-center gap-2 shadow-xs transition-all active:scale-98 ${
             canProgress
-              ? 'bg-[#FF4444] hover:bg-red-600 text-white border-b-4 border-red-800 active:translate-y-0.5 animate-bounce'
-              : 'bg-gray-200 text-gray-500 border-2 border-gray-300 cursor-not-allowed'
+              ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm shadow-blue-200'
+              : 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
           }`}
         >
           <span>{t('nextChapterBtn', 'היכנס לירושלים!')}</span>

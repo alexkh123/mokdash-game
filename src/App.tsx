@@ -4,6 +4,7 @@ import { getLocalizedChapters, INITIAL_INVENTORY } from './data/chaptersData';
 import { HALACHA_TERMS } from './data/halachaCodex';
 import { soundManager } from './utils/audio';
 import { useLanguage } from './context/LanguageContext';
+import { useDifficulty } from './context/DifficultyContext';
 
 import { Header } from './components/Header';
 import { VisualCanvas } from './components/VisualCanvas';
@@ -11,6 +12,8 @@ import { BackpackModal } from './components/BackpackModal';
 import { CodexModal } from './components/CodexModal';
 import { AchievementsModal } from './components/AchievementsModal';
 import { DevToolsModal } from './components/DevToolsModal';
+import { DifficultyModal } from './components/DifficultyModal';
+import { MishnaStudyModal } from './components/MishnaStudyModal';
 import { PriestCompanion } from './components/PriestCompanion';
 
 import { Chapter1Home } from './components/Chapter1Home';
@@ -40,6 +43,13 @@ const CHAPTER_TASKS_MAP: Record<ChapterId, string[]> = {
 
 export default function App() {
   const { language, t } = useLanguage();
+  const {
+    isDifficultyModalOpen,
+    openDifficultyModal,
+    closeDifficultyModal,
+    activeMishnaId,
+    closeMishnaModal,
+  } = useDifficulty();
   const chaptersMeta = getLocalizedChapters(language);
 
   const [currentChapter, setCurrentChapter] = useState<ChapterId>(1);
@@ -177,7 +187,7 @@ export default function App() {
   const currentMeta = chaptersMeta.find((m) => m.id === currentChapter)!;
 
   return (
-    <div className="min-h-screen bg-[#FDF6E3] text-[#5D4037] flex flex-col font-sans selection:bg-[#FFD700] selection:text-[#8B4513] border-2 sm:border-8 border-[#8B4513]">
+    <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans selection:bg-blue-500 selection:text-white">
       
       {/* Sticky Top Header */}
       <Header
@@ -190,6 +200,7 @@ export default function App() {
         onOpenBackpack={() => setIsBackpackOpen(true)}
         onOpenCodex={() => setIsCodexOpen(true)}
         onOpenBadges={() => setIsBadgesOpen(true)}
+        onOpenDifficulty={() => openDifficultyModal()}
         onOpenDevTools={() => setIsDevToolsOpen(true)}
         onSelectChapter={(id) => {
           setCurrentChapter(id);
@@ -201,36 +212,38 @@ export default function App() {
       <main className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 space-y-6">
         
         {/* Chapter Header Banner & Location Visual */}
-        <div className="relative rounded-3xl border-4 border-[#8B4513] shadow-xl p-6 sm:p-8 min-h-[220px] flex flex-col justify-end overflow-hidden bg-[#FFF9E5]">
+        <div className="relative rounded-3xl border border-slate-200/90 shadow-md p-6 sm:p-8 min-h-[220px] flex flex-col justify-end overflow-hidden bg-white">
           
           {/* Animated Background Canvas Art */}
           <VisualCanvas chapterId={currentChapter} isCelebrating={isCelebrating} />
 
           {/* Foreground Overlay Content */}
-          <div className="relative z-10 bg-[#FFF9E5]/95 backdrop-blur-md p-5 sm:p-6 rounded-3xl border-4 border-[#8B4513] max-w-2xl shadow-[0_6px_0_#8B4513]">
+          <div className="relative z-10 bg-white/95 backdrop-blur-md p-5 sm:p-6 rounded-2xl border border-slate-200 max-w-2xl shadow-md">
             <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
               <div className="flex items-center gap-2">
-                <span className="text-sm bg-[#8B4513] text-white font-black px-3.5 py-1 rounded-2xl shadow-sm">
+                <span className="text-xs sm:text-sm bg-blue-600 text-white font-black px-3.5 py-1 rounded-xl shadow-xs">
                   {currentMeta.title}
                 </span>
-                <span className="text-sm text-[#8B4513] font-extrabold bg-[#FFD700] px-3 py-1 rounded-2xl border border-[#8B4513]">📍 {currentMeta.locationName}</span>
+                <span className="text-xs sm:text-sm text-amber-900 font-extrabold bg-amber-50 px-3 py-1 rounded-xl border border-amber-200">
+                  📍 {currentMeta.locationName}
+                </span>
               </div>
               
               {/* Quick Dev Mode Skip Button */}
               {import.meta.env.DEV && (
                 <button
                   onClick={() => handleCompleteCurrentChapter()}
-                  className="text-xs bg-[#8B4513] hover:bg-[#5D4037] text-white px-3 py-1.5 rounded-xl font-extrabold flex items-center gap-1 shadow-[0_2px_0_#5D2E0A] transition-all active:translate-y-0.5 active:shadow-none"
+                  className="text-xs bg-slate-800 hover:bg-slate-900 text-white px-3 py-1.5 rounded-xl font-extrabold flex items-center gap-1 shadow-xs transition-all active:scale-95"
                   title={t('skipChapter')}
                 >
                   <span>{t('skipChapter')}</span>
                 </button>
               )}
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#8B4513] font-heading mb-2 leading-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 font-heading mb-2 leading-tight">
               {currentMeta.subTitle}
             </h2>
-            <p className="text-sm sm:text-base md:text-lg text-[#5D4037] font-semibold leading-relaxed">
+            <p className="text-sm sm:text-base md:text-lg text-slate-600 font-medium leading-relaxed">
               {currentMeta.description}
             </p>
           </div>
@@ -239,11 +252,11 @@ export default function App() {
 
         {/* Master Pilgrim Completion Certificate Banner */}
         {isCelebrating && (
-          <div className="bg-[#FFD700] p-6 rounded-3xl text-[#8B4513] text-center border-4 border-[#8B4513] shadow-2xl animate-fadeIn">
+          <div className="bg-gradient-to-r from-amber-400 to-amber-500 p-6 rounded-3xl text-amber-950 text-center border border-amber-300 shadow-xl animate-fadeIn">
             <h3 className="text-2xl sm:text-3xl font-black font-heading mb-2">
               {t('celebrationTitle')}
             </h3>
-            <p className="text-sm font-bold max-w-xl mx-auto leading-relaxed">
+            <p className="text-sm sm:text-base font-bold max-w-xl mx-auto leading-relaxed">
               {t('celebrationDesc')}
             </p>
           </div>
@@ -351,6 +364,18 @@ export default function App() {
         onResetGame={handleResetGame}
       />
 
+      <DifficultyModal
+        isOpen={isDifficultyModalOpen}
+        onClose={closeDifficultyModal}
+      />
+
+      <MishnaStudyModal
+        isOpen={!!activeMishnaId}
+        onClose={closeMishnaModal}
+        mishnaId={activeMishnaId}
+        chapterId={currentChapter}
+      />
+
       {/* Priest Companion Floating Guide */}
       <PriestCompanion
         currentChapter={currentChapter}
@@ -360,7 +385,7 @@ export default function App() {
       />
 
       {/* Footer */}
-      <footer className="mt-auto border-t-4 border-[#8B4513] bg-[#8B4513] p-3 text-center text-xs font-bold text-white tracking-wide">
+      <footer className="mt-auto border-t border-slate-200 bg-white p-4 text-center text-xs font-semibold text-slate-500 tracking-wide">
         {t('footerCopyright')}
       </footer>
 
